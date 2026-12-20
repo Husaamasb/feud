@@ -562,7 +562,26 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
   .room-code{font-size:40px;padding:8px}
   .qr-frame canvas{width:168px;height:168px}
 }
-/* Roles: designated buzzer + answerer per team, chosen by the host */
+/* Answer rotation: whose turn now, who is next, full order */
+.turn-strip{margin-top:12px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;box-shadow:0 10px 26px rgba(245,179,1,.22)}
+.turn-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+.turn-now,.turn-next{border-radius:14px;padding:9px 12px;min-width:0}
+.turn-now{background:linear-gradient(180deg,rgba(245,179,1,.28),rgba(245,179,1,.1));border:2px solid var(--gold)}
+.turn-next{background:var(--card2);border:2px dashed var(--line)}
+.turn-now span,.turn-next span{display:block;font-size:13.5px;font-weight:800;color:var(--muted)}
+.turn-now strong,.turn-next strong{display:block;font-family:"Cairo";font-weight:900;font-size:clamp(19px,5vw,26px);line-height:1.35;overflow-wrap:anywhere}
+.turn-next strong{font-size:clamp(17px,4.4vw,22px)}
+.turn-strip.t0 .turn-now strong{color:var(--team0)} .turn-strip.t1 .turn-now strong{color:var(--team1)}
+.turn-order{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.turn-order .ord-label{font-weight:900;font-size:14px;color:var(--muted)}
+.turn-chip{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14.5px;overflow-wrap:anywhere}
+.turn-chip.current{border-color:var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141a3d;box-shadow:0 6px 16px rgba(245,179,1,.4)}
+.turn-chip.next{border-color:var(--gold);border-style:dashed}
+.turn-chip.absent{opacity:.5}
+.turn-note{margin:9px 0 0;font-weight:800;line-height:1.7;color:var(--muted)}
+@media (max-width:400px){.turn-strip{padding:10px}.turn-now,.turn-next{padding:8px 10px}.turn-chip{font-size:13.5px;padding:4px 10px}}
+@media (min-width:700px){.turn-strip{padding:16px 20px;margin-top:16px}.turn-note{font-size:16.5px}.turn-chip{font-size:16px;padding:7px 15px}}
+/* Roles: designated buzzer + answer-rotation starter per team, chosen by the host */
 .roles-editor{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .roles-editor h3{margin:0 0 4px;font-size:20px;font-weight:900}
 .roles-box{margin-top:14px;border:2px solid rgba(245,179,1,.65);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(245,179,1,.1),transparent)}
@@ -617,6 +636,7 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
         <span class="badge">فريقان + جرس + سرقة نقاط</span>
         <span class="badge">دردشة داخل القيم</span>
         <span class="badge">أعضاء الفرق <b>بالأسماء</b> + QR للدخول</span>
+        <span class="badge">الإجابة <b>بالتناوب</b> بين الأعضاء</span>
         <span class="badge">العب ضد <b>الذكاء الاصطناعي</b></span>
       </div>
     </div>
@@ -699,18 +719,18 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
 
 
         <div class="roles-editor" id="roles-editor">
-          <h3>من يضغط الجرس ومن يجاوب؟</h3>
-          <p class="note" style="margin:0">المضيف يحدد قبل بدء القيم من كل فريق: عضوًا يضغط الجرس، وعضوًا يكتب الإجابة. لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره، والأدوار ظاهرة للجميع. يقدر نفس العضو يكون الاثنين.</p>
+          <h3>من يضغط الجرس ومن يبدأ دور الإجابة؟</h3>
+          <p class="note" style="margin:0">المضيف يحدد قبل بدء القيم من كل فريق: عضوًا يضغط الجرس، وعضوًا يبدأ دور الإجابة. بعدها يجاوب أعضاء الفريق واحدًا بعد واحد بترتيب القائمة، ويدور الدور عليهم من جديد حتى لو تكرر ثلاث مرات، إلى أن تكتمل اللوحة أو يغلطوا ثلاث أغلاط فتنتقل فرصة السرقة للفريق الثاني. لا يقدر غير صاحب الدور يكتب الإجابة أونلاين، واسم صاحب الدور ومن التالي ظاهر للجميع. يقدر نفس العضو يضغط الجرس ويبدأ الإجابة.</p>
           <div class="roles-grid" id="roles-grid">
             <div class="roles-team t0" id="roles-team0">
               <div class="rtitle" id="roles-title0">الفريق الأول</div>
               <label>يضغط الجرس<select id="role-buzzer0" aria-label="من يضغط الجرس في الفريق الأول"></select></label>
-              <label>يجاوب ويكتب الإجابة<select id="role-answerer0" aria-label="من يجاوب في الفريق الأول"></select></label>
+              <label>يبدأ دور الإجابة (ثم بالتناوب)<select id="role-answerer0" aria-label="من يبدأ دور الإجابة في الفريق الأول"></select></label>
             </div>
             <div class="roles-team t1" id="roles-team1">
               <div class="rtitle" id="roles-title1">الفريق الثاني</div>
               <label>يضغط الجرس<select id="role-buzzer1" aria-label="من يضغط الجرس في الفريق الثاني"></select></label>
-              <label>يجاوب ويكتب الإجابة<select id="role-answerer1" aria-label="من يجاوب في الفريق الثاني"></select></label>
+              <label>يبدأ دور الإجابة (ثم بالتناوب)<select id="role-answerer1" aria-label="من يبدأ دور الإجابة في الفريق الثاني"></select></label>
             </div>
           </div>
         </div>
@@ -728,10 +748,10 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
         <li>في بداية الجولة يظهر <b>السؤال والجرس فقط</b>، ولا تظهر لوحة الترتيب قبل ضغط الجرس. الجرس يكون <b>دائرة كبيرة</b> مكان اللوحة، مع <b>عدّ تنازلي ١٥ ثانية</b> لا يمكن ضغطه خلاله، ثم يتفعّل لحاله؛ وأول فريق يضغطه تظهر له <b>لوحة الإجابات المرتبة</b> ويجاوب أولًا بكتابة الكلمة.</li>
         <li>إذا كانت إجابته <b>الأولى في اللوحة</b> فهو صاحب الخيار مباشرة: <b>ياخذ السؤال</b> أو <b>يعطيه الفريق الثاني</b>.</li>
         <li>إذا لم تكن الأولى، يجاوب الفريق الثاني في المواجهة، وصاحب <b>الإجابة الأعلى ترتيبًا</b> هو صاحب الخيار. وإذا أخطأ الفريقان، يرجع الجرس من جديد.</li>
-        <li>قبل بدء القيم يحدد <b>المضيف</b> من كل فريق <b>من يضغط الجرس</b> و<b>من يجاوب ويكتب الإجابة</b> باختيار اسم عضو لكل دور، والأدوار ظاهرة للجميع. لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره.</li>
-        <li>أول فريق يضغط الجرس تظهر له رسالة <b>«أنت أول واحد ضغط، اكتب إجابة»</b> مع حقل الإجابة للمجاوب المحدد، ومن تأخر تظهر له <b>«سبقك الفريق الأول/الثاني»</b>.</li>
-        <li>الفريق الذي يلعب الجولة يجاوب بواسطة <b>المجاوب المحدد</b> حتى يكشف اللوحة كلها، أو يقع في <b>٣ أخطاء</b>.</li>
-        <li>عند ٣ أخطاء تأتي <b>فرصة السرقة</b>: الفريق الثاني يجاوب إجابة واحدة؛ إن صحّت أخذ نقاط الجولة، وإن أخطأ رجعت النقاط للفريق الأول.</li>
+        <li>قبل بدء القيم يحدد <b>المضيف</b> من كل فريق <b>من يضغط الجرس</b> و<b>من يبدأ دور الإجابة</b>. بعدها يجاوب أعضاء الفريق <b>واحدًا بعد واحد بترتيب القائمة</b>، ويدور الدور عليهم من جديد حتى لو انعاد ثلاث مرات، ولا يقدر غير <b>صاحب الدور</b> يكتب الإجابة أونلاين. اسم من عليه الدور الآن ومن التالي وترتيب الأعضاء ظاهرة للجميع.</li>
+        <li>أول فريق يضغط الجرس تظهر له رسالة <b>«أنت أول واحد ضغط، اكتب إجابة»</b> ويجاوب صاحب الدور في فريقه، ومن تأخر تظهر له <b>«سبقك الفريق الأول/الثاني»</b>. إجابة المواجهة تُحسب دورًا، فينتقل الدور للعضو التالي في فريقه.</li>
+        <li>الفريق الذي يلعب الجولة يجاوب أعضاؤه <b>بالتناوب، كل شخص في دوره فقط</b>، حتى يكشفوا اللوحة كلها أو يقعوا في <b>٣ أخطاء</b> — حتى لو دار الدور عليهم ثلاث مرات.</li>
+        <li>عند ٣ أخطاء تأتي <b>فرصة السرقة</b>: يجاوب صاحب الدور التالي في الفريق الثاني إجابة واحدة؛ إن صحّت أخذ فريقه نقاط الجولة، وإن أخطأ رجعت النقاط للفريق الأول.</li>
         <li>المطابقة ذكية: المرادفات والصيغ القريبة والأخطاء الإملائية البسيطة مقبولة، مثل «الاناره» بدل «الإضاءة».</li>
         <li><b>الدردشة</b> مشتركة للجميع داخل الغرفة والقيم: الكل يرسل والكل يشوف رسائل الفريقين باسم المرسل وفريقه، ولا رسائل تلقائية.</li>
         <li>في وضع <b>الذكاء الاصطناعي</b> يضغط روبوت فيود الجرس ويجاوب ويختار ويحاول السرقة، لكنه يخطئ أحيانًا في كل المستويات ولا يكشف اللوحة كاملة دائمًا؛ المستوى الأصعب أسرع وأدق، لكنه ليس مضمونًا أبدًا.</li>
@@ -785,18 +805,18 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
 
       <div class="roles-box" id="lobby-roles-box">
         <h3>أدوار الفريقين</h3>
-        <p class="note" id="lobby-roles-note" style="margin:0">المضيف يحدد من كل فريق من يضغط الجرس ومن يجاوب، قبل بدء القيم. لا يقدر غير المحدَّد يضغط أو يكتب الإجابة.</p>
+        <p class="note" id="lobby-roles-note" style="margin:0">المضيف يحدد من كل فريق من يضغط الجرس ومن يبدأ دور الإجابة، قبل بدء القيم. بعدها يجاوب الأعضاء بالتناوب واحدًا بعد واحد، ولا يقدر غير صاحب الدور يكتب الإجابة أونلاين.</p>
         <div class="roles-grid">
           <div class="roles-team t0">
             <div class="rtitle" id="lobby-roles-title0">الفريق الأول</div>
             <label>يضغط الجرس<select id="lobby-role-buzzer0" aria-label="من يضغط الجرس في الفريق الأول"></select></label>
-            <label>يجاوب ويكتب الإجابة<select id="lobby-role-answerer0" aria-label="من يجاوب في الفريق الأول"></select></label>
+            <label>يبدأ دور الإجابة (ثم بالتناوب)<select id="lobby-role-answerer0" aria-label="من يبدأ دور الإجابة في الفريق الأول"></select></label>
             <p class="roles-display" id="lobby-roles-display0"></p>
           </div>
           <div class="roles-team t1">
             <div class="rtitle" id="lobby-roles-title1">الفريق الثاني</div>
             <label>يضغط الجرس<select id="lobby-role-buzzer1" aria-label="من يضغط الجرس في الفريق الثاني"></select></label>
-            <label>يجاوب ويكتب الإجابة<select id="lobby-role-answerer1" aria-label="من يجاوب في الفريق الثاني"></select></label>
+            <label>يبدأ دور الإجابة (ثم بالتناوب)<select id="lobby-role-answerer1" aria-label="من يبدأ دور الإجابة في الفريق الثاني"></select></label>
             <p class="roles-display" id="lobby-roles-display1"></p>
           </div>
         </div>
@@ -828,6 +848,14 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
     <div class="roles-strip" id="roles-strip" aria-label="أدوار الفريقين"></div>
     <div class="phase-banner" id="phase-banner" aria-live="polite"></div>
     <div class="timerbar hidden" id="timerbar"><i id="timerfill" style="width:100%"></i></div>
+    <div class="turn-strip hidden" id="turn-strip" aria-live="polite" aria-label="دور الإجابة">
+      <div class="turn-main">
+        <div class="turn-now"><span id="turn-now-label">الدور الآن على</span><strong id="turn-now-name"></strong></div>
+        <div class="turn-next"><span>التالي في الترتيب</span><strong id="turn-next-name"></strong></div>
+      </div>
+      <div class="turn-order" id="turn-order"></div>
+      <p class="turn-note" id="turn-note"></p>
+    </div>
 
     <div class="question-card" id="question-card">
       <p class="q" id="question-text"></p>
@@ -1255,7 +1283,7 @@ function newMatchState(teamNames,totalRounds,timer,players,roster,roles){
     qIndex:0,order:[],revealed:[],revealedBy:[],
     controlTeam:null,choiceTeam:null,stealTeam:null,turnTeam:null,turnPlayerId:null,
     buzzTeam:null,buzzPlayerId:null,faceoffStage:0,faceoffFirstTeam:null,faceoffFirstRank:null,
-    turnIdx:[0,0],roundWinner:null,deadline:0,buzzAt:0,message:"",event:{seq:0,type:""},
+    turnIdx:[0,0],turnSlot:null,nextTurnSlot:null,roundWinner:null,deadline:0,buzzAt:0,message:"",event:{seq:0,type:""},
     roles:normalizeRoles(roles,roster),
     chat:[],chatSeq:0
   };
@@ -1284,6 +1312,96 @@ function roleName(s,t,kind){
   var names=(s.roster&&s.roster[t])||[];
   return names[roleSlot(s,t,kind)]||s.teamNames[t];
 }
+/* ---- answer rotation ----
+   Each team has a pointer (turnIdx[t] = roster slot) starting at the
+   host-chosen starter. Every answer a team gives (faceoff, play, steal)
+   is by the member whose turn it is, then the pointer moves to the next
+   member in roster order and wraps around indefinitely — even three
+   cycles — until the board is complete or the team makes 3 strikes and
+   the steal passes to the other team. Online, members who have not
+   claimed a name yet are skipped and join the rotation when they enter. */
+function rosterSlots(s,t){
+  var n=(s.roster&&s.roster[t])?s.roster[t].length:0,out=[];
+  for(var i=0;i<n;i++)out.push(i);
+  return out;
+}
+function claimedSlots(s,t){
+  return rosterSlots(s,t).filter(function(slot){return !!claimedPlayer(s,t,slot);});
+}
+function eligibleAnswerTeam(s){
+  if(s.phase==="faceoff"&&s.faceoffStage===1)return s.buzzTeam;
+  if(s.phase==="faceoff"&&s.faceoffStage===2)return other(s.buzzTeam);
+  if(s.phase==="play")return s.controlTeam;
+  if(s.phase==="steal")return s.stealTeam;
+  return null;
+}
+function slotAtOrAfter(slots,from){
+  for(var i=0;i<slots.length;i++)if(slots[i]>=from)return slots[i];
+  return slots.length?slots[0]:null;
+}
+function currentAnswerSlot(s){
+  var t=eligibleAnswerTeam(s);
+  if(t===null||t===undefined)return null;
+  var claimed=claimedSlots(s,t);
+  var slots=claimed.length?claimed:rosterSlots(s,t);
+  if(!slots.length)return null;
+  var from=(s.turnIdx&&typeof s.turnIdx[t]==="number")?s.turnIdx[t]:roleSlot(s,t,"answerer");
+  return slotAtOrAfter(slots,from);
+}
+function nextAnswerSlot(s){
+  var t=eligibleAnswerTeam(s),cur=currentAnswerSlot(s);
+  if(t===null||t===undefined||cur===null)return null;
+  var claimed=claimedSlots(s,t);
+  var slots=claimed.length?claimed:rosterSlots(s,t);
+  if(slots.length<=1)return cur;
+  for(var i=0;i<slots.length;i++)if(slots[i]>cur)return slots[i];
+  return slots[0];
+}
+function answerSlotName(s,t,slot){
+  var names=(s.roster&&s.roster[t])||[];
+  return (slot!==null&&slot!==undefined&&names[slot])?names[slot]:s.teamNames[t];
+}
+function currentAnswerName(s){
+  var t=eligibleAnswerTeam(s);
+  return t===null||t===undefined?"":answerSlotName(s,t,currentAnswerSlot(s));
+}
+function nextAnswerName(s){
+  var t=eligibleAnswerTeam(s);
+  return t===null||t===undefined?"":answerSlotName(s,t,nextAnswerSlot(s));
+}
+function pointerAnswerName(s,t){
+  var claimed=claimedSlots(s,t);
+  var slots=claimed.length?claimed:rosterSlots(s,t);
+  var from=(s.turnIdx&&typeof s.turnIdx[t]==="number")?s.turnIdx[t]:roleSlot(s,t,"answerer");
+  return answerSlotName(s,t,slotAtOrAfter(slots,from));
+}
+function turnOrderSlots(s,t){
+  var slots=rosterSlots(s,t),start=roleSlot(s,t,"answerer"),out=[];
+  for(var i=0;i<slots.length;i++)out.push(slots[(start+i)%slots.length]);
+  return out;
+}
+function resetAnswerTurns(s){
+  s.turnIdx=[roleSlot(s,0,"answerer"),roleSlot(s,1,"answerer")];
+  s.turnSlot=null;s.nextTurnSlot=null;
+}
+function setTurnPlayer(s){
+  var t=eligibleAnswerTeam(s);
+  s.turnTeam=(t===undefined?null:t);
+  if(t===null||t===undefined){s.turnPlayerId=null;s.turnSlot=null;s.nextTurnSlot=null;return;}
+  s.turnSlot=currentAnswerSlot(s);
+  s.nextTurnSlot=nextAnswerSlot(s);
+  var holder=s.turnSlot===null?null:claimedPlayer(s,t,s.turnSlot);
+  s.turnPlayerId=holder?holder.id:null;
+}
+function advanceAnswerTurn(s,t,fromSlot){
+  var claimed=claimedSlots(s,t);
+  var slots=claimed.length?claimed:rosterSlots(s,t);
+  if(!slots.length)return;
+  if(!s.turnIdx)s.turnIdx=[0,0];
+  var next=null;
+  for(var i=0;i<slots.length;i++)if(slots[i]>fromSlot){next=slots[i];break;}
+  s.turnIdx[t]=(next===null?slots[0]:next);
+}
 function setEvent(s,type){s.event={seq:(s.event?s.event.seq:0)+1,type:type};}
 /* ---------- chat (authoritative on host / local / ai, synced inside state) ---------- */
 function cleanChatText(t){
@@ -1309,12 +1427,8 @@ function guessLabel(text,isTimeout){
 function setDeadline(s){
   s.deadline=(s.timerOn&&["faceoff","play","steal"].indexOf(s.phase)>=0)?Date.now()+20000:0;
 }
-function pickTurnPlayer(s){
-  var holder=claimedPlayer(s,s.controlTeam,roleSlot(s,s.controlTeam,"answerer"));
-  s.turnPlayerId=holder?holder.id:null;
-}
 function startMatch(s){
-  s.scores=[0,0];s.round=1;s.turnIdx=[0,0];
+  s.scores=[0,0];s.round=1;resetAnswerTurns(s);
   sysChat(s,"بدأت المباراة — بالتوفيق للفريقين!");
   var rest=[];for(var i=1;i<QUESTIONS.length;i++)rest.push(i);
   shuffle(rest);
@@ -1328,7 +1442,7 @@ function startRound(s){
   s.revealed=[];s.revealedBy=[];
   for(var i=0;i<n;i++){s.revealed.push(false);s.revealedBy.push(null);}
   s.bank=0;s.strikes=0;s.controlTeam=null;s.choiceTeam=null;s.stealTeam=null;
-  s.turnTeam=null;s.turnPlayerId=null;s.buzzTeam=null;s.buzzPlayerId=null;
+  s.turnTeam=null;s.turnPlayerId=null;s.buzzTeam=null;s.buzzPlayerId=null;resetAnswerTurns(s);
   s.faceoffStage=0;s.faceoffFirstTeam=null;s.faceoffFirstRank=null;s.roundWinner=null;
   s.phase="buzz";s.deadline=0;s.buzzAt=Date.now()+15000;
   s.message="الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds)+" — استعدوا! الجرس يتفعّل بعد ١٥ ثانية، وأول من يضغطه تظهر له لوحة الترتيب.";
@@ -1343,17 +1457,20 @@ function allRevealed(s){return s.revealed.every(Boolean);}
 function endRound(s,winner,msg,eventType){
   sysChat(s,"انتهت الجولة: "+s.teamNames[winner]+" يأخذون "+toAr(s.bank)+" نقطة (المجموع "+toAr(s.scores[winner]+s.bank)+").");
   s.scores[winner]+=s.bank;s.roundWinner=winner;s.phase="roundEnd";s.deadline=0;
+  s.turnPlayerId=null;s.turnSlot=null;s.nextTurnSlot=null;
   s.message=msg;setEvent(s,eventType||"win");
 }
 function decideChoice(s,choiceTeam,msg){
   s.choiceTeam=choiceTeam;s.phase="choice";s.deadline=0;
+  s.turnTeam=choiceTeam;s.turnPlayerId=null;s.turnSlot=null;s.nextTurnSlot=null;
   sysChat(s,"الخيار عند "+s.teamNames[choiceTeam]+": ياخذون السؤال أو يعطونه "+s.teamNames[other(choiceTeam)]+".");
-  s.message=msg+" — "+s.teamNames[choiceTeam]+"، تاخذون السؤال وتلعبون الجولة، ولا تعطونه "+s.teamNames[other(choiceTeam)]+"؟";
+  s.message=msg+" — "+s.teamNames[choiceTeam]+"، تاخذون السؤال وتلعبون الجولة، ولا تعطونه "+s.teamNames[other(choiceTeam)]+"؟ إذا أخذتموه يبدأ "+pointerAnswerName(s,choiceTeam)+"، وإذا عطيتموه يبدأ "+pointerAnswerName(s,other(choiceTeam))+".";
   setEvent(s,"correct");
 }
 
 function applyAnswer(s,team,text,isTimeout,who){
   var board=boardOf(s);
+  var answeredSlot=currentAnswerSlot(s);
   var whoLabel=who?who+" ("+s.teamNames[team]+")":s.teamNames[team];
   var rank=isTimeout?-1:matchAnswer(text,board);
   var already=rank>=0&&s.revealed[rank];
@@ -1363,6 +1480,7 @@ function applyAnswer(s,team,text,isTimeout,who){
     if(rank===0){
       sysChat(s,whoLabel+" أجاب "+guessLabel(text,isTimeout)+" — الإجابة الأولى! +"+toAr(board[0][1]));
       reveal(s,0,team);
+      advanceAnswerTurn(s,team,answeredSlot);
       decideChoice(s,team,"إجابة أولى! «"+board[0][0]+"» بـ"+toAr(board[0][1])+" نقطة");
       setEvent(s,"top");
     }else{
@@ -1372,11 +1490,12 @@ function applyAnswer(s,team,text,isTimeout,who){
       s.faceoffFirstTeam=team;
       s.faceoffFirstRank=rank>=0?rank:null;
       if(rank>=0)reveal(s,rank,team);
-      s.faceoffStage=2;s.turnTeam=other(team);s.turnPlayerId=null;
+      advanceAnswerTurn(s,team,answeredSlot);
+      s.faceoffStage=2;setTurnPlayer(s);
       s.message=(rank>=0
         ?"صح! «"+board[rank][0]+"» في المركز "+toAr(rank+1)+"، لكنها مو الأولى."
         :(already?"هذه الإجابة انكشفت قبل!":"خطأ!"))
-        +" دور "+s.teamNames[other(team)]+" يجاوبون في المواجهة.";
+        +" الدور الآن على "+currentAnswerName(s)+" من "+s.teamNames[other(team)]+" يجاوب في المواجهة، والتالي في ترتيب فريقه "+nextAnswerName(s)+".";
       setEvent(s,rank>=0?"correct":"wrong");
       setDeadline(s);
     }
@@ -1389,10 +1508,12 @@ function applyAnswer(s,team,text,isTimeout,who){
       ?whoLabel+" أجاب "+guessLabel(text,isTimeout)+" — صح، المركز "+toAr(secondRank+1)+" (+ "+toAr(board[secondRank][1])+")."
       :whoLabel+" أجاب "+guessLabel(text,isTimeout)+" — "+(already?"انكشفت قبل!":"خطأ!"));
     if(secondRank!==null)reveal(s,secondRank,team);
+    advanceAnswerTurn(s,team,answeredSlot);
     if(firstRank===null&&secondRank===null){
       s.phase="buzz";s.buzzTeam=null;s.buzzPlayerId=null;s.faceoffStage=0;
       s.faceoffFirstTeam=null;s.faceoffFirstRank=null;s.bank=0;s.deadline=0;s.buzzAt=Date.now()+15000;
-      s.message="أخطأ الفريقان! يرجع الجرس من جديد ويتفعّل بعد ١٥ ثانية — أول من يضغطه تظهر له اللوحة ويجاوب.";
+      s.turnTeam=null;s.turnPlayerId=null;s.turnSlot=null;s.nextTurnSlot=null;
+      s.message="أخطأ الفريقان! يرجع الجرس من جديد ويتفعّل بعد ١٥ ثانية — أول من يضغطه تظهر له اللوحة، ويجاوب صاحب الدور التالي في فريقه ("+pointerAnswerName(s,0)+" أو "+pointerAnswerName(s,1)+").";
       setEvent(s,"wrong");
     }else if(secondRank!==null&&(firstRank===null||secondRank<firstRank)){
       decideChoice(s,team,"«"+board[secondRank][0]+"» أعلى ترتيبًا، فالخيار عند "+s.teamNames[team]);
@@ -1409,24 +1530,28 @@ function applyAnswer(s,team,text,isTimeout,who){
         endRound(s,s.controlTeam,"انكشفت اللوحة كلها! "+s.teamNames[s.controlTeam]+" يأخذون "+toAr(s.bank)+" نقطة.","win");
         return;
       }
-      s.message="صح! «"+board[rank][0]+"» بـ"+toAr(board[rank][1])+" نقطة. كمّلوا يا "+s.teamNames[s.controlTeam]+"!";
+      advanceAnswerTurn(s,s.controlTeam,answeredSlot);setTurnPlayer(s);
+      s.message="صح! «"+board[rank][0]+"» بـ"+toAr(board[rank][1])+" نقطة. الدور الآن على "+currentAnswerName(s)+"، والتالي "+nextAnswerName(s)+" — كمّلوا يا "+s.teamNames[s.controlTeam]+"!";
       setEvent(s,rank===0?"top":"correct");
     }else{
       s.strikes++;
       sysChat(s,whoLabel+" أجاب "+guessLabel(text,isTimeout)+" — "+(already?"انكشفت قبل!":"خطأ!")+" ("+toAr(s.strikes)+" من ٣ أخطاء)");
       if(s.strikes>=3){
-        s.phase="steal";s.stealTeam=other(s.controlTeam);s.turnTeam=s.stealTeam;s.turnPlayerId=null;
+        advanceAnswerTurn(s,s.controlTeam,answeredSlot);
+        s.phase="steal";s.stealTeam=other(s.controlTeam);setTurnPlayer(s);
         sysChat(s,"ثلاثة أخطاء! فرصة السرقة عند "+s.teamNames[s.stealTeam]+" على "+toAr(s.bank)+" نقطة.");
-        s.message=(already?"انكشفت قبل! ":"خطأ ثالث! ")+"فرصة السرقة عند "+s.teamNames[s.stealTeam]+": إجابة واحدة صحيحة وتأخذون "+toAr(s.bank)+" نقطة!";
+        s.message=(already?"انكشفت قبل! ":"خطأ ثالث! ")+"فرصة السرقة عند "+s.teamNames[s.stealTeam]+" — الدور على "+currentAnswerName(s)+": إجابة واحدة صحيحة وتأخذون "+toAr(s.bank)+" نقطة!";
         setEvent(s,"wrong");setDeadline(s);return;
       }
-      s.message=(already?"هذه انكشفت قبل! ":"خطأ! ")+"عندكم "+toAr(s.strikes)+" من ٣ أخطاء يا "+s.teamNames[s.controlTeam]+".";
+      advanceAnswerTurn(s,s.controlTeam,answeredSlot);setTurnPlayer(s);
+      s.message=(already?"هذه انكشفت قبل! ":"خطأ! ")+"عندكم "+toAr(s.strikes)+" من ٣ أخطاء يا "+s.teamNames[s.controlTeam]+". الدور الآن على "+currentAnswerName(s)+"، والتالي "+nextAnswerName(s)+".";
       setEvent(s,"wrong");
     }
-    s.turnIdx[s.controlTeam]++;pickTurnPlayer(s);setDeadline(s);
+    setDeadline(s);
     return;
   }
   if(s.phase==="steal"){
+    advanceAnswerTurn(s,team,answeredSlot);
     sysChat(s,rank>=0
       ?s.teamNames[team]+" حاولوا السرقة بـ"+guessLabel(text,isTimeout)+" — صح! «"+board[rank][0]+"»"
       :s.teamNames[team]+" حاولوا السرقة بـ"+guessLabel(text,isTimeout)+" — "+(already?"انكشفت قبل!":"خطأ!"));
@@ -1453,12 +1578,10 @@ function applyAction(s,action,actor){
     if(role==="host"&&actor.slot!==roleSlot(s,action.team,"buzzer"))return false;
     s.buzzAt=0;
     s.buzzTeam=action.team;s.buzzPlayerId=local?null:actor.id;
-    s.faceoffStage=1;s.turnTeam=action.team;
-    var ansHolder=claimedPlayer(s,action.team,roleSlot(s,action.team,"answerer"));
-    s.turnPlayerId=ansHolder?ansHolder.id:null;
-    s.phase="faceoff";
+    s.faceoffStage=1;
+    s.phase="faceoff";setTurnPlayer(s);
     var buzzWho=actor.name?actor.name+" ("+s.teamNames[action.team]+")":s.teamNames[action.team];
-    s.message=buzzWho+" ضغط الجرس أولًا! اكتب إجابتك.";
+    s.message=buzzWho+" ضغط الجرس أولًا! الدور على "+currentAnswerName(s)+" يكتب الإجابة، والتالي في ترتيب فريقه "+nextAnswerName(s)+".";
     sysChat(s,buzzWho+" ضغط الجرس أولًا!");
     setEvent(s,"buzz");setDeadline(s);return true;
   }
@@ -1471,7 +1594,7 @@ function applyAction(s,action,actor){
     else return false;
     if(!local){
       if(actor.team!==eligibleTeam)return false;
-      if(role==="host"&&actor.slot!==roleSlot(s,eligibleTeam,"answerer"))return false;
+      if(role==="host"&&actor.slot!==currentAnswerSlot(s))return false;
     }
     if(!String(action.text||"").trim())return false;
     applyAnswer(s,eligibleTeam,action.text,false,local?null:actor.name);
@@ -1481,10 +1604,10 @@ function applyAction(s,action,actor){
     if(s.phase!=="choice")return false;
     if(!local&&actor.team!==s.choiceTeam)return false;
     s.controlTeam=action.take?s.choiceTeam:other(s.choiceTeam);
-    s.turnTeam=s.controlTeam;s.phase="play";pickTurnPlayer(s);
+    s.phase="play";setTurnPlayer(s);
     sysChat(s,(actor.name?actor.name+" ("+s.teamNames[s.choiceTeam]+") ":s.teamNames[s.choiceTeam]+" ")+(action.take?"اختار: ناخذه، ويلعبون الجولة.":"اختار: نعطيهم السؤال إلى "+s.teamNames[other(s.choiceTeam)]+"."));
     s.message=(action.take?s.teamNames[s.choiceTeam]+" أخذوا السؤال!":s.teamNames[s.choiceTeam]+" عطوا السؤال للفريق الثاني!")
-      +" "+s.teamNames[s.controlTeam]+" يلعبون الجولة: اكشفوا اللوحة قبل ٣ أخطاء.";
+      +" "+s.teamNames[s.controlTeam]+" يلعبون الجولة بالتناوب: الدور الآن على "+currentAnswerName(s)+"، والتالي "+nextAnswerName(s)+" — اكشفوا اللوحة قبل ٣ أخطاء.";
     setEvent(s,"correct");setDeadline(s);return true;
   }
   if(action.type==="start"){
@@ -1540,6 +1663,7 @@ function applyAction(s,action,actor){
     if(holder&&holder.id!==p.id)return false;
     var wasName=alreadyClaimed?p.name:"";
     p.team=team;p.slot=slot;p.name=s.roster[team][slot];delete p.pending;
+    if(s.phase==="play"||s.turnPlayerId===null)setTurnPlayer(s);
     sysChat(s,alreadyClaimed
       ?wasName+" غيّر اختياره وصار "+p.name+" في "+s.teamNames[team]+"."
       :p.name+" اختار مكانه في "+s.teamNames[team]+".");
@@ -1560,7 +1684,8 @@ function toPublic(s){
       return (s.revealed[i]||showAll)?{name:a[0],points:a[1],by:s.revealedBy[i],revealed:s.revealed[i]}:null;
     }),
     controlTeam:s.controlTeam,choiceTeam:s.choiceTeam,stealTeam:s.stealTeam,
-    turnTeam:s.turnTeam,turnPlayerId:s.turnPlayerId,buzzTeam:s.buzzTeam,buzzPlayerId:s.buzzPlayerId,
+    turnTeam:s.turnTeam,turnPlayerId:s.turnPlayerId,turnIdx:s.turnIdx,turnSlot:s.turnSlot,nextTurnSlot:s.nextTurnSlot,
+    buzzTeam:s.buzzTeam,buzzPlayerId:s.buzzPlayerId,
     faceoffStage:s.faceoffStage,roundWinner:s.roundWinner,deadline:s.deadline,buzzAt:s.buzzAt||0,
     roles:s.roles||normalizeRoles(null,s.roster),
     message:s.message,event:s.event,chat:s.chat||[],chatSeq:s.chatSeq||0
@@ -1702,7 +1827,7 @@ function maybeScheduleAI(){
   if(!kind){aiScheduledKey="";return;}
   var key=[s.round,s.phase,s.faceoffStage,s.bank,s.strikes,
     s.revealed.map(function(r){return r?"1":"0";}).join(""),
-    s.turnIdx[1],s.buzzTeam,s.choiceTeam,s.controlTeam,s.buzzAt||0].join("|");
+    s.turnIdx[1],s.turnSlot,s.buzzTeam,s.choiceTeam,s.controlTeam,s.stealTeam,s.buzzAt||0].join("|");
   if(key===aiScheduledKey)return;
   aiScheduledKey=key;
   clearTimeout(aiTimer);
@@ -1834,24 +1959,25 @@ function mySlotOf(s){
 }
 function buzzResultMessage(s){
   if(s.phase!=="faceoff"||s.faceoffStage!==1||s.buzzTeam===null||s.buzzTeam===undefined)return null;
-  var bt=s.buzzTeam,ans=roleName(s,bt,"answerer"),buz=roleName(s,bt,"buzzer");
+  var bt=s.buzzTeam,ans=currentAnswerName(s),nxt=nextAnswerName(s),buz=roleName(s,bt,"buzzer");
   var ordinal=bt===0?"الفريق الأول":"الفريق الثاني";
   if(role==="local")
-    return buz===ans?buz+" أول واحد ضغط، اكتب إجابة!":buz+" أول واحد ضغط! "+ans+"، اكتب إجابة!";
+    return buz===ans?buz+" أول واحد ضغط، اكتب إجابة! التالي في ترتيب فريقك: "+nxt:buz+" أول واحد ضغط! "+ans+"، اكتب إجابة! التالي في ترتيب فريقك: "+nxt;
   if(role==="ai")
     return bt===0?"أنت أول واحد ضغط، اكتب إجابة!":"سبقك "+ordinal+" ("+s.teamNames[bt]+") — روبوت فيود يجاوب الآن.";
   if(myTeam===bt){
     var slot=mySlotOf(s);
-    if(slot===roleSlot(s,bt,"answerer"))return "أنت أول واحد ضغط، اكتب إجابة!";
-    if(slot===roleSlot(s,bt,"buzzer"))return "أنت أول واحد ضغط! "+ans+" يكتب الإجابة الآن.";
-    return "فريقكم أول من ضغط! "+ans+" يكتب الإجابة الآن.";
+    if(slot===currentAnswerSlot(s))return "أنت أول واحد ضغط، اكتب إجابة! التالي في ترتيب فريقك: "+nxt;
+    if(slot===roleSlot(s,bt,"buzzer"))return "أنت أول واحد ضغط! الدور على "+ans+" يكتب الإجابة الآن، والتالي "+nxt+".";
+    return "فريقكم أول من ضغط! الدور على "+ans+" يكتب الإجابة الآن، والتالي "+nxt+".";
   }
-  return "سبقك "+ordinal+" ("+s.teamNames[bt]+") — "+ans+" يجاوب الآن.";
+  return "سبقك "+ordinal+" ("+s.teamNames[bt]+") — الدور على "+ans+" يجاوب الآن، والتالي في ترتيب فريقه "+nxt+".";
 }
 function canAct(s){
   /* returns {buzz:[bool,bool], answer:bool, choice:bool, host:bool} for this device.
-     Online, only the designated buzzer/answerer may act; local and AI share
-     one device, so the designated names are shown and labelled instead. */
+     Online, only the designated buzzer may buzz and only the member whose
+     answer turn it is may write; local and AI share one device, so the
+     turn owner's name is shown and labelled instead. */
   var local=role==="local";
   var buzz=[false,false];
   if(s.phase==="buzz"&&Date.now()>=(s.buzzAt||0)){
@@ -1868,7 +1994,7 @@ function canAct(s){
   if(eligibleTeam!==null&&eligibleTeam!==undefined){
     if(local)answer=true;
     else if(role==="ai")answer=eligibleTeam===0;
-    else answer=myTeam===eligibleTeam&&mySlotOf(s)===roleSlot(s,eligibleTeam,"answerer");
+    else answer=myTeam===eligibleTeam&&mySlotOf(s)===currentAnswerSlot(s);
   }
   return {
     buzz:buzz,answer:answer,
@@ -1925,7 +2051,7 @@ function render(){
     for(var rt=0;rt<2;rt++){
       var seg=document.createElement("span");seg.className="r"+rt;
       seg.textContent=(rt===0?"الفريق الأول":"الفريق الثاني")+" ("+s.teamNames[rt]+"): الجرس "+
-        roleName(s,rt,"buzzer")+" · الإجابة "+roleName(s,rt,"answerer");
+        roleName(s,rt,"buzzer")+" · يبدأ الإجابة "+roleName(s,rt,"answerer")+" ثم بالتناوب بين الأعضاء";
       strip.appendChild(seg);
       if(rt===0)strip.appendChild(document.createTextNode("  |  "));
     }
@@ -1979,16 +2105,45 @@ function render(){
 
   var showAnswer=["faceoff","play","steal"].indexOf(s.phase)>=0;
   $("answer-box").classList.toggle("hidden",!showAnswer);
+  /* turn panel: who answers now, who is next, and the full rotation order */
+  var turnStrip=$("turn-strip");
+  turnStrip.classList.toggle("hidden",!showAnswer);
   if(showAnswer){
-    var ansTeam=s.phase==="faceoff"?(s.faceoffStage===1?s.buzzTeam:other(s.buzzTeam))
-      :s.phase==="play"?s.controlTeam:s.stealTeam;
-    var who=roleName(s,ansTeam,"answerer")+" ("+s.teamNames[ansTeam]+")";
-    $("answer-label").textContent=(s.phase==="steal"?"فرصة السرقة — ":"")+"إجابة "+who;
+    var ansTeam=eligibleAnswerTeam(s);
+    var ansSlot=currentAnswerSlot(s),nextSlot=nextAnswerSlot(s);
+    var ansName=answerSlotName(s,ansTeam,ansSlot),nextName=answerSlotName(s,ansTeam,nextSlot);
+    var rosterLen=(s.roster&&s.roster[ansTeam])?s.roster[ansTeam].length:0;
+    turnStrip.className="turn-strip t"+ansTeam;
+    $("turn-now-label").textContent=s.phase==="steal"?"فرصة السرقة — الدور الآن على":"الدور الآن على";
+    $("turn-now-name").textContent=ansName+" · "+s.teamNames[ansTeam];
+    $("turn-next-name").textContent=rosterLen<=1?nextName+" (نفس العضو)":nextName;
+    var orderEl=$("turn-order");orderEl.innerHTML="";
+    var ordLabel=document.createElement("span");ordLabel.className="ord-label";
+    ordLabel.textContent="ترتيب الإجابة:";
+    orderEl.appendChild(ordLabel);
+    turnOrderSlots(s,ansTeam).forEach(function(slot){
+      var chip=document.createElement("span");
+      var isCur=slot===ansSlot,isNext=slot===nextSlot&&rosterLen>1;
+      var absent=!claimedPlayer(s,ansTeam,slot)&&role!=="local"&&role!=="ai";
+      chip.className="turn-chip"+(isCur?" current":isNext?" next":"")+(absent?" absent":"");
+      chip.textContent=answerSlotName(s,ansTeam,slot)+(isCur?" ● الآن":isNext?" ○ التالي":absent?" ○ بانتظار الدخول":"");
+      orderEl.appendChild(chip);
+    });
+    $("turn-note").textContent=
+      role==="local"?"مرّروا الجهاز إلى "+ansName+" — هو صاحب الدور، وبعده "+nextName+".":
+      role==="ai"?(ansTeam===0?"اكتب إجابة "+ansName+" من فريقك — هو صاحب الدور، وبعده "+nextName+"."
+        :"روبوت فيود صاحب الدور ويجاوب الآن."):
+      act.answer?"أنت صاحب الدور يا "+ansName+" — اكتب إجابتك، وبعدك "+nextName+".":
+      "لا يقدر يكتب الإجابة إلا صاحب الدور: "+ansName+". التالي بعده: "+nextName+".";
+    var who=ansName+" ("+s.teamNames[ansTeam]+")";
+    $("answer-label").textContent=(s.phase==="steal"?"فرصة السرقة — ":"")+
+      (act.answer&&(role==="host"||role==="guest")?"دورك الآن يا "+ansName+" — اكتب إجابتك":
+       "الدور على "+who+" — اكتب إجابته");
     $("answer-input").disabled=!act.answer;
     $("answer-submit").disabled=!act.answer;
     $("answer-input").placeholder=act.answer?"اكتب الكلمة هنا… مثال: الاناره":
-      role==="ai"?"روبوت فيود يفكّر في إجابته…":"بانتظار إجابة "+who+"…";
-    var focusSig=s.phase+"|"+s.faceoffStage+"|"+s.turnPlayerId+"|"+s.strikes+"|"+s.bank;
+      role==="ai"&&ansTeam===1?"روبوت فيود يفكّر في إجابته…":"بانتظار إجابة "+who+" — صاحب الدور فقط…";
+    var focusSig=s.phase+"|"+s.faceoffStage+"|"+s.turnPlayerId+"|"+ansSlot+"|"+s.strikes+"|"+s.bank;
     if(act.answer&&focusSig!==lastFocusSig){
       lastFocusSig=focusSig;
       setTimeout(function(){$("answer-input").focus({preventScroll:true});},60);
@@ -2139,7 +2294,7 @@ function renderLobby(s){
   $("claim-current").textContent=claimed
     ?"أنت الآن: "+myName+" · "+(myTeam===0?"الفريق الأول":"الفريق الثاني")+" — "+s.teamNames[myTeam]+(s.phase==="lobby"?" · تقدر تغيّر اختيارك قبل بدء القيم":"")
     :"لم تختر اسمك بعد — لن تقدر تضغط الجرس أو تجاوب أو تدردش حتى تختار.";
-  /* roles: host picks designated buzzer/answerer per team before start */
+  /* roles: host picks designated buzzer + answer-rotation starter per team */
   var missingRoleHolders=[];
   for(var rt2=0;rt2<2;rt2++){
     (function(t){
@@ -2157,15 +2312,17 @@ function renderLobby(s){
           dispatch({type:"setRoles",team:t,kind:kind,slot:+sel.value});
         };
         if(!claimedPlayer(s,t,roleSlot(s,t,kind)))
-          missingRoleHolders.push(roleName(s,t,kind)+" ("+(kind==="buzzer"?"يضغط الجرس":"يجاوب")+" — "+s.teamNames[t]+")");
+          missingRoleHolders.push(roleName(s,t,kind)+" ("+(kind==="buzzer"?"يضغط الجرس":"يبدأ دور الإجابة")+" — "+s.teamNames[t]+")");
       });
       $("lobby-roles-display"+t).textContent="الجرس: "+roleName(s,t,"buzzer")+
-        " · الإجابة: "+roleName(s,t,"answerer");
+        " · يبدأ الإجابة: "+roleName(s,t,"answerer")+" ثم يجاوب الأعضاء بالتناوب واحدًا بعد واحد بترتيب القائمة: "+
+        turnOrderSlots(s,t).map(function(slot){return answerSlotName(s,t,slot);}).join(" ← ")+
+        " ← ويدور الدور من جديد";
     })(rt2);
   }
   $("lobby-roles-note").textContent=role==="host"
-    ?"أنت المضيف: حدّد من كل فريق من يضغط الجرس ومن يجاوب قبل بدء القيم. لا يقدر غير المحدَّد يضغط أو يكتب الإجابة، ولا يبدأ القيم حتى يدخل المحدَّدون ويختاروا أسماءهم."
-    :"المضيف حدّد الأدوار: لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره.";
+    ?"أنت المضيف: حدّد من كل فريق من يضغط الجرس ومن يبدأ دور الإجابة قبل بدء القيم. بعدها يجاوب الأعضاء بالتناوب، ولا يقدر غير صاحب الدور يكتب الإجابة أونلاين، ولا يبدأ القيم حتى يدخل ضاغط الجرس وبادئ الإجابة ويختاروا أسماءهم."
+    :"المضيف حدّد الأدوار: الجرس لعضو محدد، والإجابة بالتناوب بين الأعضاء — لا يقدر غير صاحب الدور يكتبها.";
   var waiting=[0,1].reduce(function(acc,t){
     return acc+Math.max(0,((s.roster&&s.roster[t])||[]).length-playersOf(s,t).length);
   },0);
@@ -2175,7 +2332,7 @@ function renderLobby(s){
   startBtn.disabled=!ready;
   $("lobby-hint").textContent=role==="host"
     ?(!claimed?"اختر فريقك واسمك من القائمة أولًا، وانتظر لاعبًا واحدًا على الأقل في كل فريق."
-      :ready?"الأدوار جاهزة والمحدَّدون متصلون — اضغط «ابدأ اللعب»."+(waiting?" ما زال "+toAr(waiting)+" من الأعضاء بانتظار الدخول، ويقدرون يدخلون ويختارون أسماءهم حتى بعد البدء.":" كل الأعضاء متصلون!")
+      :ready?"الأدوار جاهزة والمحدَّدون متصلون — اضغط «ابدأ اللعب»."+(waiting?" ما زال "+toAr(waiting)+" من الأعضاء بانتظار الدخول، ويقدرون يدخلون ويختارون أسماءهم حتى بعد البدء ويدخلون دور الإجابة عند دخولهم.":" كل الأعضاء متصلون!")
       :missingRoleHolders.length?"بانتظار دخول المحدَّدين للأدوار واختيار أسمائهم: "+missingRoleHolders.join("، ")+" — أو غيّر الأدوار لأعضاء متصلين."
       :"بانتظار لاعب واحد على الأقل يختار اسمه في كل فريق…")
     :"المتصلون الآن: "+toAr(playersOf(s,0).length+playersOf(s,1).length)+" من "+toAr(((s.roster&&s.roster[0])||[]).length+((s.roster&&s.roster[1])||[]).length)+" أعضاء."+(claimed?" فريقك: "+s.teamNames[myTeam]:"");
@@ -2256,9 +2413,9 @@ function setMode(m){
   $("roles-editor").classList.toggle("hidden",m==="join");
   $("roster-grid").style.gridTemplateColumns=m==="ai"?"1fr":"";
   $("roster-note").textContent=m==="ai"
-    ?"حدّد عدد أعضاء فريقك (من ١ إلى ١٠) واكتب اسم كل عضو؛ العضو الأول هو أنت. وتحت تحدّد من فريقك من يضغط الجرس ومن يجاوب، وروبوت فيود يضغط ويجاوب لفريقه."
+    ?"حدّد عدد أعضاء فريقك (من ١ إلى ١٠) واكتب اسم كل عضو؛ العضو الأول هو أنت. وتحت تحدّد من فريقك من يضغط الجرس ومن يبدأ دور الإجابة، وبعدها يجاوب أعضاء فريقك بالتناوب وتكتب إجابة صاحب الدور، وروبوت فيود يضغط ويجاوب لفريقه."
     :m==="local"
-      ?"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو؛ كل الحقول إلزامية ودون تكرار داخل الفريق. وتحت تحدّد من كل فريق من يضغط الجرس ومن يجاوب."
+      ?"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو؛ كل الحقول إلزامية ودون تكرار داخل الفريق. وتحت تحدّد من كل فريق من يضغط الجرس ومن يبدأ دور الإجابة، وبعدها يجاوب الأعضاء بالتناوب واحدًا بعد واحد."
       :"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو. كل الحقول إلزامية، ولا تتكرر الأسماء داخل الفريق الواحد، ولا تُنشأ الغرفة حتى تكتمل. عند الدخول يختار كل لاعب — وأنت أيضًا — الفريق الأول أو الثاني ثم اسمه من هذه القائمة، وتحدّد الأدوار تحت وتقدر تعدّلها في الغرفة قبل البدء.";
   updateRosterTitles();
   renderRosterInputs();
@@ -2482,7 +2639,11 @@ function startHost(attempt,cfg){
         state.players=state.players.filter(function(p){return p.id!==conn.peer;});
         if(state.players.length!==before){
           if(leaving&&leaving.name)sysChat(state,leaving.name+" غادر الغرفة، وصار اسمه متاحًا من جديد.");
-          if(state.phase==="play"&&state.turnPlayerId===conn.peer)pickTurnPlayer(state);
+          if(leaving&&["faceoff","play","steal"].indexOf(state.phase)>=0){
+            if(state.turnPlayerId===conn.peer&&leaving.team!==null&&leaving.team!==undefined)
+              advanceAnswerTurn(state,leaving.team,leaving.slot);
+            setTurnPlayer(state);
+          }
           broadcast();render();
           toast("غادر أحد اللاعبين الغرفة");
         }
