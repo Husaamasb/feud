@@ -159,6 +159,15 @@ details.rules b{color:var(--ink)}
 .strike.on{color:var(--bad);text-shadow:0 0 16px rgba(220,38,38,.55);animation:pop .35s}
 @keyframes pop{0%{transform:scale(2.2)}100%{transform:scale(1)}}
 .buzzers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;align-items:start}
+.buzz-side{display:flex;flex-direction:column;align-items:center;min-width:0}
+/* Online / vs robot each device shows only its own team's buzzer, centered.
+   On one shared device both buzzers stay, one per team. */
+.buzzers.single{grid-template-columns:minmax(0,1fr)}
+.buzzers.single .buzzer{width:min(56vw,240px)}
+.buzzers.single.pre-buzz .buzzer{width:min(72vw,320px)}
+.buzzers.single.pre-buzz .buzzer .bell{width:clamp(64px,20vw,104px)}
+.buzzers.single.pre-buzz .buzzer .buzz-name{font-size:clamp(20px,6vw,26px)}
+.buzzers.single.pre-buzz .buzzer small{font-size:clamp(13px,3.8vw,16px)}
 .buzzer{border:0;width:min(100%,212px);aspect-ratio:1.02;justify-self:center;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;color:#fff;font-family:"Cairo";font-weight:900;font-size:21px;padding:30px 24px 34px;position:relative;transition:transform .12s,box-shadow .12s;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .buzzer::before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold2) 45%,var(--gold));border:3px solid rgba(20,26,61,.55);box-shadow:0 5px 12px rgba(20,26,61,.35);z-index:2}
 .buzzer::after{content:"";position:absolute;left:13%;right:13%;bottom:-10px;height:22px;border-radius:50%;background:linear-gradient(180deg,#ffe58a,var(--gold));border:3px solid rgba(20,26,61,.45);box-shadow:0 7px 14px rgba(20,26,61,.3);z-index:2}
@@ -172,6 +181,8 @@ details.rules b{color:var(--ink)}
 .buzzer.t0:not(:disabled):active{box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),inset 0 -22px 0 rgba(20,26,61,.2),0 4px 0 #173a8a,0 12px 22px rgba(37,99,235,.4)}
 .buzzer.t1:not(:disabled):active{box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),inset 0 -22px 0 rgba(20,26,61,.2),0 4px 0 #7f1d2d,0 12px 22px rgba(225,29,72,.4)}
 .buzzer:focus-visible{outline:5px solid var(--gold2);outline-offset:6px}
+.buzzer:disabled{opacity:1;cursor:not-allowed}
+.buzzer.lost{filter:saturate(.68)}
 .buzzer.won{outline:5px solid var(--gold2);outline-offset:5px}
 .buzzer.won .bell,.buzzer.ringing .bell{animation:bellSwing .65s ease-in-out 2}
 @keyframes bellSwing{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}86%{transform:rotate(4deg)}}
@@ -184,6 +195,17 @@ details.rules b{color:var(--ink)}
 .answer-row .btn{flex:none}
 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .choice-row .btn{min-height:70px;font-size:20px}
+.round-summary{margin-top:16px;text-align:center}
+.round-summary h2{margin:0 0 12px;font-size:clamp(21px,5.4vw,28px);font-weight:900}
+.round-summary-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.round-summary-row{border-radius:16px;padding:12px 10px;color:#fff;box-shadow:var(--shadow);min-width:0}
+.round-summary-row.t0{background:linear-gradient(160deg,#3b82f6,var(--team0d))}
+.round-summary-row.t1{background:linear-gradient(160deg,#f43f5e,var(--team1d))}
+.round-summary-row.winner{outline:4px solid var(--gold2);outline-offset:2px}
+.round-summary-row .rs-name{display:block;font-family:"Cairo";font-weight:900;font-size:18px;overflow-wrap:anywhere}
+.round-summary-row .rs-round,.round-summary-row .rs-total{display:block;font-weight:700;font-size:15px;line-height:1.7}
+.round-summary-row strong{font-family:"Cairo";font-weight:900;font-size:26px}
+@media (max-width:400px){.round-summary-rows{gap:8px}.round-summary-row{padding:10px 6px}.round-summary-row .rs-name{font-size:16px}.round-summary-row .rs-round,.round-summary-row .rs-total{font-size:13.5px}.round-summary-row strong{font-size:22px}}
 .toast{position:fixed;inset-inline:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:640px;margin:0 auto;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:16px;padding:13px 18px;font-weight:800;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);z-index:50;line-height:1.7}
 .final{text-align:center}
 .final .trophy{font-size:74px;line-height:1.2}
@@ -346,7 +368,8 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
 .buzzers.pre-buzz .buzzer{width:min(100%,330px);aspect-ratio:1;border-radius:50%;padding:clamp(20px,6vw,42px) clamp(12px,4vw,30px) clamp(24px,7vw,46px)}
 .buzzers.pre-buzz .buzzer .bell{width:clamp(62px,17vw,112px)}
 .buzzers.pre-buzz .buzzer .buzz-name{font-size:clamp(17px,4.8vw,25px)}
-.buzzers.waiting .buzzer{opacity:.55;filter:saturate(.5)}
+.buzzers.waiting .buzzer{opacity:.88;filter:saturate(.75)}
+.buzzers.ready .buzzer:disabled{filter:saturate(.88)}
 .buzzers.ready .buzzer:not(:disabled){animation:buzzPulse .8s ease-in-out infinite alternate}
 @keyframes buzzPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
 @media (min-width:700px){
@@ -363,6 +386,8 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
   .buzz-countdown .cd-sub{font-size:13px;margin-top:5px}
   .buzzers.pre-buzz{margin-top:22px}
   .buzzers.pre-buzz .buzzer{width:min(100%,210px);padding:20px 14px 26px}
+  .buzzers.single.pre-buzz .buzzer{width:min(100%,210px)}
+  .buzzers.single.pre-buzz .buzzer .bell{width:56px}
   .buzzers.pre-buzz .buzzer .bell{width:60px}
 }
 
@@ -759,7 +784,7 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
       <summary>قوانين اللعب</summary>
       <ol>
         <li>المضيف يحدد <b>عدد أعضاء كل فريق</b> ويكتب اسم كل عضو قبل إنشاء الغرفة. كل داخل من رابط الدعوة أو QR يختار <b>الفريق الأول أو الثاني</b> ثم يختار <b>اسمه من قائمة أعضاء فريقه</b>، ولا يستطيع جهازان اختيار الاسم نفسه في الوقت نفسه، ويمكن تغيير الاختيار قبل بدء القيم.</li>
-        <li>في بداية الجولة يظهر <b>السؤال والجرس فقط</b>، ولا تظهر لوحة الترتيب قبل ضغط الجرس. الجرس يكون <b>دائرة كبيرة</b> مكان اللوحة، مع <b>عدّ تنازلي ١٥ ثانية</b> لا يمكن ضغطه خلاله، ثم يتفعّل لحاله؛ وأول فريق يضغطه تظهر له <b>لوحة الإجابات المرتبة</b> ويجاوب أولًا بكتابة الكلمة.</li>
+        <li>في بداية الجولة يظهر <b>السؤال والجرس</b>، ولا تظهر لوحة الترتيب قبل ضغط الجرس. كل لاعب يشوف على جهازه <b>جرس فريقه فقط</b> ولا يظهر له جرس الخصم، وفي وضع «جهاز واحد» يظهر الجرسان على الشاشة المشتركة. النقاط لا تُكتب عند الجرس، بل تظهر بعد انتهاء كل جولة: <b>نقاط الجولة والمجموع لكل فريق</b>. الجرس يكون <b>دائرة كبيرة</b> مكان اللوحة، مع <b>عدّ تنازلي ١٥ ثانية</b> لا يمكن ضغطه خلاله، ثم يتفعّل لحاله؛ وأول فريق يضغطه تظهر له <b>لوحة الإجابات المرتبة</b> ويجاوب أولًا بكتابة الكلمة.</li>
         <li>إذا كانت إجابته <b>الأولى في اللوحة</b> فهو صاحب الخيار مباشرة: <b>ياخذ السؤال</b> أو <b>يعطيه الفريق الثاني</b>.</li>
         <li>إذا لم تكن الأولى، يجاوب الفريق الثاني في المواجهة، وصاحب <b>الإجابة الأعلى ترتيبًا</b> هو صاحب الخيار. وإذا أخطأ الفريقان، يرجع الجرس من جديد.</li>
         <li>قبل بدء القيم يحدد <b>المضيف</b> من كل فريق <b>من يضغط الجرس</b> و<b>من يبدأ دور الإجابة</b>. بعدها يجاوب أعضاء الفريق <b>واحدًا بعد واحد بترتيب القائمة</b>، ويدور الدور عليهم من جديد حتى لو انعاد ثلاث مرات، ولا يقدر غير <b>صاحب الدور</b> يكتب الإجابة أونلاين. اسم من عليه الدور الآن ومن التالي وترتيب الأعضاء ظاهرة للجميع.</li>
@@ -882,8 +907,12 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
       </div>
       <div class="strikes" id="strikes" aria-label="الأخطاء"><span class="strike">✕</span><span class="strike">✕</span><span class="strike">✕</span></div>
     <div class="buzzers" id="buzzers">
+      <div class="buzz-side t0" id="buzz-side0">
       <button type="button" class="buzzer t0" id="buzz0"><span class="bell" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 22c-3 4-3 10 0 14M54 22c3 4 3 10 0 14" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="9" r="5" fill="none" stroke="#ffd23f" stroke-width="3.4"/><path d="M32 14c-11 0-16.5 9.5-16.5 21 0 6.5-2.4 10.5-6 15h45c-3.6-4.5-6-8.5-6-15C48.5 23.5 43 14 32 14Z" fill="#ffd23f" stroke="#7c4a03" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 21c-3.2 3.4-4.8 8.6-4.8 15" stroke="#fff7dd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M13.5 43.5h37" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="56.5" r="5.2" fill="#fff3c4" stroke="#7c4a03" stroke-width="2.6"/></svg></span><span class="buzz-name"></span><small>اضغط الجرس أولًا!</small></button>
+      </div>
+      <div class="buzz-side t1" id="buzz-side1">
       <button type="button" class="buzzer t1" id="buzz1"><span class="bell" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 22c-3 4-3 10 0 14M54 22c3 4 3 10 0 14" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="9" r="5" fill="none" stroke="#ffd23f" stroke-width="3.4"/><path d="M32 14c-11 0-16.5 9.5-16.5 21 0 6.5-2.4 10.5-6 15h45c-3.6-4.5-6-8.5-6-15C48.5 23.5 43 14 32 14Z" fill="#ffd23f" stroke="#7c4a03" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 21c-3.2 3.4-4.8 8.6-4.8 15" stroke="#fff7dd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M13.5 43.5h37" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="56.5" r="5.2" fill="#fff3c4" stroke="#7c4a03" stroke-width="2.6"/></svg></span><span class="buzz-name"></span><small>اضغط الجرس أولًا!</small></button>
+      </div>
     </div>
     </div>
 
@@ -900,6 +929,14 @@ details.rules summary{min-height:48px;display:flex;align-items:center}
     <div class="choice-row hidden" id="choice-row">
       <button type="button" class="btn blue" id="choice-take">ناخذه! نلعب الجولة</button>
       <button type="button" class="btn red" id="choice-pass">نعطيهم السؤال</button>
+    </div>
+
+    <div class="card round-summary hidden" id="round-summary" aria-live="polite">
+      <h2 id="round-summary-title">نقاط الجولة</h2>
+      <div class="round-summary-rows">
+        <div class="round-summary-row t0" id="round-summary0"><span class="rs-name"></span><span class="rs-round">نقاط الجولة <strong>٠</strong></span><span class="rs-total">المجموع <strong>٠</strong></span></div>
+        <div class="round-summary-row t1" id="round-summary1"><span class="rs-name"></span><span class="rs-round">نقاط الجولة <strong>٠</strong></span><span class="rs-total">المجموع <strong>٠</strong></span></div>
+      </div>
     </div>
 
     <div class="card final hidden" id="final-card">
@@ -1297,7 +1334,7 @@ function newMatchState(teamNames,totalRounds,timer,players,roster,roles){
     qIndex:0,order:[],revealed:[],revealedBy:[],
     controlTeam:null,choiceTeam:null,stealTeam:null,turnTeam:null,turnPlayerId:null,
     buzzTeam:null,buzzPlayerId:null,faceoffStage:0,faceoffFirstTeam:null,faceoffFirstRank:null,
-    turnIdx:[0,0],turnSlot:null,nextTurnSlot:null,roundWinner:null,deadline:0,buzzAt:0,message:"",event:{seq:0,type:""},
+    turnIdx:[0,0],turnSlot:null,nextTurnSlot:null,roundWinner:null,lastRoundPoints:0,deadline:0,buzzAt:0,message:"",event:{seq:0,type:""},
     roles:normalizeRoles(roles,roster),
     chat:[],chatSeq:0
   };
@@ -1470,7 +1507,7 @@ function reveal(s,rank,team){
 function allRevealed(s){return s.revealed.every(Boolean);}
 function endRound(s,winner,msg,eventType){
   sysChat(s,"انتهت الجولة: "+s.teamNames[winner]+" يأخذون "+toAr(s.bank)+" نقطة (المجموع "+toAr(s.scores[winner]+s.bank)+").");
-  s.scores[winner]+=s.bank;s.roundWinner=winner;s.phase="roundEnd";s.deadline=0;
+  s.lastRoundPoints=s.bank;s.scores[winner]+=s.bank;s.roundWinner=winner;s.phase="roundEnd";s.deadline=0;
   s.turnPlayerId=null;s.turnSlot=null;s.nextTurnSlot=null;
   s.message=msg;setEvent(s,eventType||"win");
 }
@@ -1700,7 +1737,7 @@ function toPublic(s){
     controlTeam:s.controlTeam,choiceTeam:s.choiceTeam,stealTeam:s.stealTeam,
     turnTeam:s.turnTeam,turnPlayerId:s.turnPlayerId,turnIdx:s.turnIdx,turnSlot:s.turnSlot,nextTurnSlot:s.nextTurnSlot,
     buzzTeam:s.buzzTeam,buzzPlayerId:s.buzzPlayerId,
-    faceoffStage:s.faceoffStage,roundWinner:s.roundWinner,deadline:s.deadline,buzzAt:s.buzzAt||0,
+    faceoffStage:s.faceoffStage,roundWinner:s.roundWinner,lastRoundPoints:s.lastRoundPoints||0,deadline:s.deadline,buzzAt:s.buzzAt||0,
     roles:s.roles||normalizeRoles(null,s.roster),
     message:s.message,event:s.event,chat:s.chat||[],chatSeq:s.chatSeq||0
   };
@@ -2048,14 +2085,22 @@ function render(){
     box.classList.toggle("active",!!active);
     var buzzBtn=$("buzz"+t);
     buzzBtn.querySelector(".buzz-name").textContent=s.teamNames[t];
-    buzzBtn.querySelector("small").textContent=
-      buzzWaiting?"يضغطه "+roleName(s,t,"buzzer")+" بعد العدّ…":
-      buzzReady?(act.buzz[t]?"اضغط الآن يا "+roleName(s,t,"buzzer")+"!":
-        role==="ai"&&t===1?"روبوت فيود جاهز…":"يضغطه "+roleName(s,t,"buzzer")+" فقط"):
-      s.phase==="faceoff"&&s.faceoffStage===1?(t===s.buzzTeam?"أول من ضغط ✓":"سبقكم "+(s.buzzTeam===0?"الفريق الأول":"الفريق الثاني")):
+    /* Each player sees only their own team's buzzer on their device; the
+       opponent's buzzer never renders there. On one shared device both
+       teams sit at the same screen, so both buzzers show. Points are not
+       written on or near the buzzer: they appear in the round-end summary. */
+    $("buzz-side"+t).classList.toggle("hidden",!(role==="local"||myTeam===t));
+    var buzzState=
+      buzzWaiting?"ينتظر العدّ · يضغطه "+roleName(s,t,"buzzer"):
+      buzzReady?(act.buzz[t]?"تفعّل — اضغط الآن يا "+roleName(s,t,"buzzer")+"!":
+        "تفعّل — يضغطه "+roleName(s,t,"buzzer")):
+      s.phase==="faceoff"&&s.buzzTeam!==null&&s.buzzTeam!==undefined?(t===s.buzzTeam?"ضغط أولًا ✓":"سبقكم "+(s.buzzTeam===0?"الفريق الأول":"الفريق الثاني")):
       "يضغطه "+roleName(s,t,"buzzer");
+    buzzBtn.querySelector("small").textContent=buzzState;
     buzzBtn.disabled=!act.buzz[t];
+    buzzBtn.setAttribute("aria-label","جرس "+s.teamNames[t]+" — "+buzzState);
     buzzBtn.classList.toggle("won",s.phase==="faceoff"&&s.buzzTeam===t);
+    buzzBtn.classList.toggle("lost",s.phase==="faceoff"&&s.buzzTeam!==null&&s.buzzTeam!==undefined&&s.buzzTeam!==t);
   }
   $("bank-val").textContent=toAr(s.bank);
   $("round-lbl").textContent="الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds);
@@ -2114,6 +2159,7 @@ function render(){
   $("buzzers").classList.toggle("pre-buzz",s.phase==="buzz");
   $("buzzers").classList.toggle("waiting",buzzWaiting);
   $("buzzers").classList.toggle("ready",buzzReady);
+  $("buzzers").classList.toggle("single",role!=="local");
   $("buzz-countdown").classList.toggle("hidden",!buzzWaiting);
   if(buzzWaiting)updateBuzzCountdown(s);
 
@@ -2184,6 +2230,20 @@ function render(){
     $("replay-btn").classList.toggle("hidden",!act.host);
     if(!finalCelebrated){finalCelebrated=true;confetti();}
   }else finalCelebrated=false;
+
+  /* Points appear here, after the round ends: round points + total per team. */
+  var showSummary=s.phase==="roundEnd";
+  $("round-summary").classList.toggle("hidden",!showSummary);
+  if(showSummary){
+    $("round-summary-title").textContent="انتهت الجولة "+toAr(s.round)+" — النقاط";
+    for(var rt2=0;rt2<2;rt2++){
+      var row=$("round-summary"+rt2);
+      row.querySelector(".rs-name").textContent=s.teamNames[rt2];
+      row.querySelector(".rs-round strong").textContent=toAr(rt2===s.roundWinner?(s.lastRoundPoints||s.bank||0):0);
+      row.querySelector(".rs-total strong").textContent=toAr(s.scores[rt2]);
+      row.classList.toggle("winner",rt2===s.roundWinner);
+    }
+  }
 
   var nextBtn=$("next-round-btn");
   nextBtn.classList.toggle("hidden",!(s.phase==="roundEnd"&&act.host));
