@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>فيود</title>
@@ -284,6 +284,322 @@ details.rules b{color:var(--ink)}
   .invite-layout{grid-template-columns:1fr}
   .invite-actions .btn{flex:1 1 42%}
 }
+/* ===== Responsive: small/large phones, iPad portrait & landscape ===== */
+/* Safety: nothing may force horizontal scroll or get clipped. */
+html,body{overflow-x:hidden;overflow-x:clip}
+body{min-height:100vh;min-height:100dvh}
+img,canvas,svg{max-width:100%}
+.wrap{width:100%;padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px))}
+.modes,.grid2,.board,.demo-board,.teams-lobby,.roster-grid,.claim-teams,.choice-row,.speaker-seg,.buzzers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scoreboard{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.score{min-width:0}
+.score .players{overflow-wrap:anywhere}
+.phase-banner,.question-card .q,.demo .q,.card h2,.hero h1{overflow-wrap:anywhere}
+.field input,.field select{min-width:0}
+input{font-size:16px} /* prevents iOS focus zoom */
+.invite-link{font-size:16px}
+.qr-frame canvas{max-width:100%}
+/* Tiles grow with long answers instead of clipping them. */
+.tile{display:flex}
+.tile-inner{display:grid;flex:1;height:auto}
+.tile-face{position:relative;grid-area:1/1;min-width:0}
+.tile-face>span:first-child{min-width:0;overflow-wrap:anywhere}
+.demo-tile>span:first-child{min-width:0;overflow-wrap:anywhere}
+.claim-name,.claim-team,.mode-btn,.seg button,.speaker-seg button{overflow-wrap:anywhere}
+/* Comfortable touch targets everywhere. */
+.quick-chips button{min-height:44px}
+.link-btn{min-height:48px}
+details.rules summary{min-height:48px;display:flex;align-items:center}
+.roster-head select{min-height:48px}
+.toggle{min-height:52px}
+.join-team{min-height:52px}
+.invite-actions .btn{min-height:52px}
+.topbar{flex-wrap:wrap}
+/* Pre-buzz: question only, board appears after the buzzer is pressed. */
+.question-card.pre-buzz{padding-block:26px}
+.question-card.pre-buzz .q{margin-bottom:0;font-size:clamp(24px,6.2vw,38px)}
+.question-card.pre-buzz .strikes{display:none}
+.board:not(.hidden){animation:boardIn .45s ease both}
+@keyframes boardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* 15s countdown + big circular buzzers where the board will appear */
+.buzz-countdown{text-align:center;margin-top:18px;color:#fff}
+.buzz-countdown .cd-label{font-family:"Cairo";font-weight:800;font-size:clamp(16px,4.4vw,21px);color:#dbe1ff}
+.buzz-countdown .cd-num{font-family:"Cairo";font-weight:900;font-size:clamp(52px,14vw,84px);line-height:1.15;color:var(--gold2);text-shadow:0 6px 26px rgba(245,179,1,.5)}
+.buzz-countdown .cd-bar{height:12px;max-width:520px;margin:8px auto 0;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.buzz-countdown .cd-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .25s linear}
+.buzz-countdown .cd-sub{margin-top:9px;color:#c9d2ff;font-weight:700;font-size:clamp(13.5px,3.8vw,16.5px);line-height:1.7}
+.buzzers.pre-buzz{margin-top:30px;gap:clamp(10px,3vw,26px)}
+.buzzers.pre-buzz .buzzer{width:min(100%,330px);aspect-ratio:1;border-radius:50%;padding:clamp(20px,6vw,42px) clamp(12px,4vw,30px) clamp(24px,7vw,46px)}
+.buzzers.pre-buzz .buzzer .bell{width:clamp(62px,17vw,112px)}
+.buzzers.pre-buzz .buzzer .buzz-name{font-size:clamp(17px,4.8vw,25px)}
+.buzzers.waiting .buzzer{opacity:.55;filter:saturate(.5)}
+.buzzers.ready .buzzer:not(:disabled){animation:buzzPulse .8s ease-in-out infinite alternate}
+@keyframes buzzPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media (min-width:700px){
+  .buzz-countdown{margin-top:24px}
+  .buzz-countdown .cd-num{font-size:96px}
+  .buzzers.pre-buzz{margin-top:38px}
+  .buzzers.pre-buzz .buzzer{width:min(100%,348px)}
+  .buzzers.pre-buzz .buzzer .bell{width:118px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .buzz-countdown{margin-top:10px}
+  .buzz-countdown .cd-num{font-size:44px}
+  .buzz-countdown .cd-label{font-size:15px}
+  .buzz-countdown .cd-sub{font-size:13px;margin-top:5px}
+  .buzzers.pre-buzz{margin-top:22px}
+  .buzzers.pre-buzz .buzzer{width:min(100%,210px);padding:20px 14px 26px}
+  .buzzers.pre-buzz .buzzer .bell{width:60px}
+}
+
+/* Phones */
+@media (max-width:560px){
+  .wrap{padding-top:12px;padding-bottom:34px}
+  .card{padding:16px;border-radius:20px}
+  .demo{padding:16px}
+  .hero p{font-size:16px}
+  .claim-names{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chat-form .btn{padding-inline:18px}
+  .invite-actions .btn{flex:1 1 42%}
+  .question-card.pre-buzz{padding-block:20px}
+}
+/* Small phones */
+@media (max-width:400px){
+  .wrap{padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))}
+  .card{padding:14px}
+  .hero h1{font-size:29px}
+  .hero p{font-size:15.5px}
+  .badge{font-size:13px;padding:5px 11px}
+  .mode-btn{font-size:14.5px;min-height:62px}
+  .mode-btn small{font-size:12.5px}
+  .scoreboard{gap:6px}
+  .score{padding:8px 5px}
+  .score .name{font-size:14.5px}
+  .score .pts{font-size:28px}
+  .score .players{font-size:11.5px}
+  .bank{min-width:74px;padding:7px 8px}
+  .bank .val{font-size:26px}
+  .bank .lbl,.bank .round{font-size:11.5px}
+  .phase-banner{font-size:17px}
+  .board{gap:6px}
+  .tile,.tile-inner{min-height:48px}
+  .tile-face{padding:6px 8px;font-size:14px;gap:6px}
+  .tile-front .num{width:30px;height:30px;font-size:17px}
+  .tile-back .pts{padding:1px 8px}
+  .buzzers{gap:8px}
+  .buzzer{padding:24px 12px 28px}
+  .buzzer .bell{width:50px}
+  .buzzer .buzz-name{font-size:16px}
+  .buzzer small{font-size:12px}
+  .choice-row{grid-template-columns:minmax(0,1fr)}
+  .choice-row .btn{min-height:62px;font-size:18px}
+  .answer-row input{font-size:18px}
+  .seg button{font-size:15px}
+  .chat-form .btn{padding-inline:15px}
+  .room-code{font-size:34px;letter-spacing:4px}
+  .claim-team{font-size:15.5px;min-height:64px}
+  .roles-strip{font-size:13.5px;padding:7px 10px;margin-top:8px;line-height:1.65}
+  .phase-banner{font-size:15.5px;padding:8px 10px;margin-top:8px}
+  .question-card.pre-buzz{padding-block:14px}
+  .buzz-countdown{margin-top:10px}
+  .buzz-countdown .cd-num{font-size:46px}
+  .buzzers.pre-buzz{margin-top:20px}
+  .buzzers.pre-buzz .buzzer{padding:18px 8px 22px}
+  .buzzers.pre-buzz .buzzer .bell{width:44px}
+  .buzzers.pre-buzz .buzzer .buzz-name{font-size:15px}
+  .buzzers.pre-buzz .buzzer small{font-size:11px}
+}
+/* Large phones / small tablets portrait */
+@media (min-width:561px) and (max-width:699px){
+  .wrap{max-width:660px;padding:20px 20px 44px}
+  .card{padding:22px}
+  .tile,.tile-inner{min-height:62px}
+  .buzzer{width:min(100%,228px)}
+  .chat-messages{height:230px}
+}
+/* iPad portrait (and up): bigger type and targets, not a stretched phone */
+@media (min-width:700px){
+  .wrap{max-width:900px;padding:26px 28px 56px}
+  .hero h1{font-size:clamp(44px,6vw,60px)}
+  .hero p{font-size:19px;max-width:700px}
+  .badge{font-size:15.5px;padding:8px 16px}
+  .card{padding:28px;border-radius:26px;margin-top:22px}
+  .card h2{font-size:27px}
+  .card .sub{font-size:17.5px}
+  .demo{padding:26px;border-radius:26px}
+  .demo .q{font-size:29px}
+  .demo-board{max-width:720px;gap:12px}
+  .demo-tile{min-height:62px;font-size:18px;padding:14px 18px}
+  .demo-try{font-size:17px}
+  .mode-btn{min-height:92px;font-size:18.5px;padding:16px 12px}
+  .mode-btn small{font-size:14.5px}
+  .field label{font-size:16.5px}
+  .field input,.field select{min-height:56px;font-size:18px}
+  .btn{min-height:58px;font-size:19px;padding:13px 26px}
+  .btn.big{min-height:68px;font-size:23px}
+  .seg button{min-height:56px;font-size:17px}
+  .roster-editor h3,.claim-picker h3,.invite-box h3{font-size:22px}
+  .roster-inputs input{min-height:56px;font-size:17px}
+  .claim-team{min-height:80px;font-size:19px}
+  .claim-name{min-height:64px;font-size:18px}
+  .room-code{font-size:62px;padding:16px}
+  .team-box{padding:18px}
+  .team-box h3{font-size:21px}
+  .team-box ul{font-size:17px}
+  .qr-frame canvas{width:224px;height:224px}
+  details.rules{padding:8px 26px}
+  details.rules summary{font-size:21px}
+  details.rules ol{font-size:17.5px}
+  .score{padding:16px 18px;border-radius:22px}
+  .score .name{font-size:21px}
+  .score .pts{font-size:52px}
+  .score .players{font-size:15px}
+  .bank{min-width:132px;padding:12px 20px;border-radius:22px}
+  .bank .lbl,.bank .round{font-size:15px}
+  .bank .val{font-size:46px}
+  .phase-banner{font-size:26px;padding:16px 20px;margin-top:18px}
+  .question-card{padding:26px 24px;border-radius:26px;margin-top:18px}
+  .question-card .q{font-size:35px;margin-bottom:20px}
+  .question-card.pre-buzz{padding-block:38px}
+  .question-card.pre-buzz .q{font-size:42px}
+  .board{gap:12px}
+  .tile,.tile-inner{min-height:74px}
+  .tile-face{font-size:20px;padding:12px 18px;border-radius:16px}
+  .tile-front .num{width:48px;height:48px;font-size:25px}
+  .strikes{min-height:52px;margin-top:18px}
+  .strike{font-size:42px}
+  .buzzers{gap:24px;margin-top:34px}
+  .buzzer{width:min(100%,258px);padding:36px 28px 40px}
+  .buzzer .bell{width:94px}
+  .buzzer .buzz-name{font-size:24px}
+  .buzzer small{font-size:15.5px}
+  .answer-box{padding:22px;border-radius:24px;margin-top:20px}
+  .answer-box label{font-size:21px}
+  .answer-row input{min-height:66px;font-size:23px}
+  .answer-row .btn{min-height:66px;font-size:20px}
+  .choice-row{gap:16px;margin-top:20px}
+  .choice-row .btn{min-height:80px;font-size:22px}
+  .chat-card{padding:22px}
+  .chat-head h2{font-size:23px}
+  .chat-messages{height:288px;padding:16px}
+  .chat-msg .bubble{font-size:17.5px;padding:10px 15px}
+  .chat-msg .who{font-size:15px}
+  .speaker-seg button{min-height:56px;font-size:17px}
+  .quick-chips button{min-height:46px;font-size:15px;padding:8px 16px}
+  .chat-form input{min-height:58px;font-size:17px}
+  .chat-form .btn{min-height:58px;font-size:18px}
+  .note{font-size:15px}
+  .final .trophy{font-size:92px}
+}
+/* iPad landscape / wide: game + chat side by side, chat stays in view */
+@media (min-width:1024px){
+  .wrap{max-width:1280px;padding:24px 32px 56px;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,29vw,380px);column-gap:22px;align-items:start}
+  .stage-lights,#screen-home{grid-column:1/-1}
+  #screen-home{width:100%;max-width:1020px;margin-inline:auto}
+  #screen-lobby,#screen-game{grid-column:1;min-width:0}
+  #chat-card{grid-column:2;position:sticky;top:18px;margin-top:0}
+  #screen-game .scoreboard{margin-top:0}
+  .chat-messages{height:min(44dvh,430px);min-height:250px}
+  .buzzer{width:min(100%,272px)}
+  .hero h1{font-size:64px}
+}
+/* Short landscape (phones on their side): compact, chat beside the game */
+@media (orientation:landscape) and (max-height:540px){
+  .wrap{padding:10px 16px 30px}
+  .stage-lights{padding:0}
+  .stage-lights i{width:8px;height:8px}
+  .hero{padding:2px 4px}
+  .hero h1{font-size:31px}
+  .hero p{font-size:15px;line-height:1.55}
+  .badges{margin:8px 0 2px}
+  .badge{font-size:13px;padding:4px 11px}
+  .card{padding:16px;margin-top:12px;border-radius:20px}
+  .card h2{font-size:21px}
+  .demo{padding:14px;margin-top:12px}
+  .demo .q{font-size:20px;margin-bottom:9px}
+  .demo-tile{min-height:46px;font-size:15.5px;padding:8px 13px}
+  .demo-try{margin-top:9px;font-size:14.5px}
+  .modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mode-btn{min-height:66px;font-size:15px;padding:10px 6px}
+  .mode-btn small{font-size:12px}
+  .btn{min-height:52px;font-size:17px}
+  .btn.big{min-height:58px;font-size:20px}
+  .field input,.field select{min-height:50px;font-size:16.5px}
+  .roster-inputs input{min-height:50px}
+  .score{padding:8px 12px}
+  .score .name{font-size:16px}
+  .score .pts{font-size:32px}
+  .score .players{font-size:12px}
+  .bank{min-width:96px;padding:7px 12px}
+  .bank .val{font-size:30px}
+  .bank .lbl,.bank .round{font-size:12px}
+  .phase-banner{font-size:18px;padding:9px 14px;margin-top:10px}
+  .question-card{padding:14px 16px;margin-top:10px}
+  .question-card .q{font-size:22px;margin-bottom:10px}
+  .question-card.pre-buzz{padding-block:16px}
+  .question-card.pre-buzz .q{font-size:26px}
+  .board{gap:7px}
+  .tile,.tile-inner{min-height:46px}
+  .tile-face{font-size:15.5px;padding:7px 12px}
+  .tile-front .num{width:33px;height:33px;font-size:18px}
+  .strikes{min-height:28px;margin-top:7px}
+  .strike{font-size:25px}
+  .buzzers{gap:14px;margin-top:20px}
+  .buzzer{width:min(100%,176px);padding:24px 16px 28px}
+  .buzzer .bell{width:56px}
+  .buzzer .buzz-name{font-size:17px}
+  .buzzer small{font-size:12.5px}
+  .answer-box{padding:14px;margin-top:12px}
+  .answer-row{flex-direction:row}
+  .answer-row input{min-height:54px;font-size:18px}
+  .answer-row .btn{width:auto;min-height:54px}
+  .choice-row .btn{min-height:60px;font-size:18px}
+  .chat-card{padding:14px}
+  .chat-messages{height:118px;padding:10px}
+  .speaker-seg button{min-height:48px;font-size:13.5px;padding:6px}
+  .chat-form input,.chat-form .btn{min-height:50px}
+  .room-code{font-size:40px;padding:8px}
+  .qr-frame canvas{width:168px;height:168px}
+}
+/* Roles: designated buzzer + answerer per team, chosen by the host */
+.roles-editor{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.roles-editor h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.roles-box{margin-top:14px;border:2px solid rgba(245,179,1,.65);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(245,179,1,.1),transparent)}
+.roles-box h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.roles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.roles-team{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--card2)}
+.roles-team.t0{border-color:rgba(37,99,235,.55)} .roles-team.t1{border-color:rgba(225,29,72,.55)}
+.roles-team .rtitle{font-family:"Cairo";font-weight:900;font-size:17px;margin-bottom:10px}
+.roles-team.t0 .rtitle{color:var(--team0)} .roles-team.t1 .rtitle{color:var(--team1)}
+.roles-team label{display:block;font-weight:800;font-size:15px;margin-top:10px}
+.roles-team select{display:block;width:100%;min-width:0;min-height:52px;margin-top:6px;border:2px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);padding:10px 14px;font-size:16.5px;font-weight:700}
+.roles-team select:focus{outline:3px solid rgba(245,179,1,.55);border-color:var(--gold)}
+.roles-team select:disabled{opacity:.65}
+.roles-display{margin:10px 0 0;font-weight:800;line-height:1.8}
+.roles-strip{margin-top:12px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;line-height:1.8;box-shadow:0 8px 22px rgba(27,34,96,.08);overflow-wrap:anywhere}
+.roles-strip .r0{color:var(--team0)} .roles-strip .r1{color:var(--team1)}
+@media (max-width:560px){.roles-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:700px){
+  .roles-editor h3,.roles-box h3{font-size:22px}
+  .roles-team{padding:18px}
+  .roles-team .rtitle{font-size:19px}
+  .roles-team label{font-size:16.5px}
+  .roles-team select{min-height:58px;font-size:18px}
+  .roles-strip{font-size:17.5px;padding:12px 18px}
+  }
+@media (orientation:landscape) and (max-height:540px){
+  .roles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles-team select{min-height:48px}
+  .roles-strip{margin-top:8px;padding:7px 12px;font-size:14.5px}
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:760px){
+  .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 302px;column-gap:16px;align-items:start}
+  .stage-lights,#screen-home{grid-column:1/-1}
+  #screen-home{width:100%;max-width:980px;margin-inline:auto}
+  #screen-lobby,#screen-game{grid-column:1;min-width:0}
+  #chat-card{grid-column:2;margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -381,6 +697,23 @@ details.rules b{color:var(--ink)}
         </div>
       </div>
 
+
+        <div class="roles-editor" id="roles-editor">
+          <h3>من يضغط الجرس ومن يجاوب؟</h3>
+          <p class="note" style="margin:0">المضيف يحدد قبل بدء القيم من كل فريق: عضوًا يضغط الجرس، وعضوًا يكتب الإجابة. لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره، والأدوار ظاهرة للجميع. يقدر نفس العضو يكون الاثنين.</p>
+          <div class="roles-grid" id="roles-grid">
+            <div class="roles-team t0" id="roles-team0">
+              <div class="rtitle" id="roles-title0">الفريق الأول</div>
+              <label>يضغط الجرس<select id="role-buzzer0" aria-label="من يضغط الجرس في الفريق الأول"></select></label>
+              <label>يجاوب ويكتب الإجابة<select id="role-answerer0" aria-label="من يجاوب في الفريق الأول"></select></label>
+            </div>
+            <div class="roles-team t1" id="roles-team1">
+              <div class="rtitle" id="roles-title1">الفريق الثاني</div>
+              <label>يضغط الجرس<select id="role-buzzer1" aria-label="من يضغط الجرس في الفريق الثاني"></select></label>
+              <label>يجاوب ويكتب الإجابة<select id="role-answerer1" aria-label="من يجاوب في الفريق الثاني"></select></label>
+            </div>
+          </div>
+        </div>
       <div style="margin-top:18px">
         <button type="button" class="btn big" id="start-btn">إنشاء الغرفة</button>
       </div>
@@ -392,13 +725,15 @@ details.rules b{color:var(--ink)}
       <summary>قوانين اللعب</summary>
       <ol>
         <li>المضيف يحدد <b>عدد أعضاء كل فريق</b> ويكتب اسم كل عضو قبل إنشاء الغرفة. كل داخل من رابط الدعوة أو QR يختار <b>الفريق الأول أو الثاني</b> ثم يختار <b>اسمه من قائمة أعضاء فريقه</b>، ولا يستطيع جهازان اختيار الاسم نفسه في الوقت نفسه، ويمكن تغيير الاختيار قبل بدء القيم.</li>
-        <li>يظهر السؤال وتحته <b>جرس لكل فريق</b>. أول فريق يضغط الجرس يجاوب أولًا بكتابة الكلمة.</li>
+        <li>في بداية الجولة يظهر <b>السؤال والجرس فقط</b>، ولا تظهر لوحة الترتيب قبل ضغط الجرس. الجرس يكون <b>دائرة كبيرة</b> مكان اللوحة، مع <b>عدّ تنازلي ١٥ ثانية</b> لا يمكن ضغطه خلاله، ثم يتفعّل لحاله؛ وأول فريق يضغطه تظهر له <b>لوحة الإجابات المرتبة</b> ويجاوب أولًا بكتابة الكلمة.</li>
         <li>إذا كانت إجابته <b>الأولى في اللوحة</b> فهو صاحب الخيار مباشرة: <b>ياخذ السؤال</b> أو <b>يعطيه الفريق الثاني</b>.</li>
         <li>إذا لم تكن الأولى، يجاوب الفريق الثاني في المواجهة، وصاحب <b>الإجابة الأعلى ترتيبًا</b> هو صاحب الخيار. وإذا أخطأ الفريقان، يرجع الجرس من جديد.</li>
-        <li>الفريق الذي يلعب الجولة يجاوب بالتناوب حتى يكشف اللوحة كلها، أو يقع في <b>٣ أخطاء</b>.</li>
+        <li>قبل بدء القيم يحدد <b>المضيف</b> من كل فريق <b>من يضغط الجرس</b> و<b>من يجاوب ويكتب الإجابة</b> باختيار اسم عضو لكل دور، والأدوار ظاهرة للجميع. لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره.</li>
+        <li>أول فريق يضغط الجرس تظهر له رسالة <b>«أنت أول واحد ضغط، اكتب إجابة»</b> مع حقل الإجابة للمجاوب المحدد، ومن تأخر تظهر له <b>«سبقك الفريق الأول/الثاني»</b>.</li>
+        <li>الفريق الذي يلعب الجولة يجاوب بواسطة <b>المجاوب المحدد</b> حتى يكشف اللوحة كلها، أو يقع في <b>٣ أخطاء</b>.</li>
         <li>عند ٣ أخطاء تأتي <b>فرصة السرقة</b>: الفريق الثاني يجاوب إجابة واحدة؛ إن صحّت أخذ نقاط الجولة، وإن أخطأ رجعت النقاط للفريق الأول.</li>
         <li>المطابقة ذكية: المرادفات والصيغ القريبة والأخطاء الإملائية البسيطة مقبولة، مثل «الاناره» بدل «الإضاءة».</li>
-        <li><b>الدردشة</b> داخل الغرفة والقيم للرسائل التي ترسلونها بأنفسكم فقط، وتظهر باسم المرسل ولون فريقه؛ أحداث اللعب تظهر في واجهة اللعبة، لا في الدردشة.</li>
+        <li><b>الدردشة</b> مشتركة للجميع داخل الغرفة والقيم: الكل يرسل والكل يشوف رسائل الفريقين باسم المرسل وفريقه، ولا رسائل تلقائية.</li>
         <li>في وضع <b>الذكاء الاصطناعي</b> يضغط روبوت فيود الجرس ويجاوب ويختار ويحاول السرقة، لكنه يخطئ أحيانًا في كل المستويات ولا يكشف اللوحة كاملة دائمًا؛ المستوى الأصعب أسرع وأدق، لكنه ليس مضمونًا أبدًا.</li>
       </ol>
     </details>
@@ -447,6 +782,25 @@ details.rules b{color:var(--ink)}
         <p class="note" id="claim-current" style="margin:11px 0 0;text-align:center;font-weight:800"></p>
       </div>
 
+
+      <div class="roles-box" id="lobby-roles-box">
+        <h3>أدوار الفريقين</h3>
+        <p class="note" id="lobby-roles-note" style="margin:0">المضيف يحدد من كل فريق من يضغط الجرس ومن يجاوب، قبل بدء القيم. لا يقدر غير المحدَّد يضغط أو يكتب الإجابة.</p>
+        <div class="roles-grid">
+          <div class="roles-team t0">
+            <div class="rtitle" id="lobby-roles-title0">الفريق الأول</div>
+            <label>يضغط الجرس<select id="lobby-role-buzzer0" aria-label="من يضغط الجرس في الفريق الأول"></select></label>
+            <label>يجاوب ويكتب الإجابة<select id="lobby-role-answerer0" aria-label="من يجاوب في الفريق الأول"></select></label>
+            <p class="roles-display" id="lobby-roles-display0"></p>
+          </div>
+          <div class="roles-team t1">
+            <div class="rtitle" id="lobby-roles-title1">الفريق الثاني</div>
+            <label>يضغط الجرس<select id="lobby-role-buzzer1" aria-label="من يضغط الجرس في الفريق الثاني"></select></label>
+            <label>يجاوب ويكتب الإجابة<select id="lobby-role-answerer1" aria-label="من يجاوب في الفريق الثاني"></select></label>
+            <p class="roles-display" id="lobby-roles-display1"></p>
+          </div>
+        </div>
+      </div>
       <div class="teams-lobby">
         <div class="team-box t0">
           <h3 id="lobby-team0-name">الفريق الأزرق</h3>
@@ -471,19 +825,26 @@ details.rules b{color:var(--ink)}
       <div class="score t1" id="score1"><div class="name"></div><div class="pts">٠</div><div class="players"></div></div>
     </div>
 
+    <div class="roles-strip" id="roles-strip" aria-label="أدوار الفريقين"></div>
     <div class="phase-banner" id="phase-banner" aria-live="polite"></div>
     <div class="timerbar hidden" id="timerbar"><i id="timerfill" style="width:100%"></i></div>
 
-    <div class="question-card">
+    <div class="question-card" id="question-card">
       <p class="q" id="question-text"></p>
-      <div class="board" id="board"></div>
+      <div class="board hidden" id="board" aria-hidden="true"></div>
+      <div class="buzz-countdown hidden" id="buzz-countdown" role="timer" aria-label="العد التنازلي لتفعيل الجرس">
+        <div class="cd-label">استعدوا… الجرس يتفعّل بعد</div>
+        <div class="cd-num" id="buzz-count-num">١٥</div>
+        <div class="cd-bar"><i id="buzz-count-fill" style="width:100%"></i></div>
+        <div class="cd-sub">ثانية — وبعدها أول من يضغط الجرس تظهر له لوحة الترتيب</div>
+      </div>
       <div class="strikes" id="strikes" aria-label="الأخطاء"><span class="strike">✕</span><span class="strike">✕</span><span class="strike">✕</span></div>
-    </div>
-
     <div class="buzzers" id="buzzers">
       <button type="button" class="buzzer t0" id="buzz0"><span class="bell" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 22c-3 4-3 10 0 14M54 22c3 4 3 10 0 14" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="9" r="5" fill="none" stroke="#ffd23f" stroke-width="3.4"/><path d="M32 14c-11 0-16.5 9.5-16.5 21 0 6.5-2.4 10.5-6 15h45c-3.6-4.5-6-8.5-6-15C48.5 23.5 43 14 32 14Z" fill="#ffd23f" stroke="#7c4a03" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 21c-3.2 3.4-4.8 8.6-4.8 15" stroke="#fff7dd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M13.5 43.5h37" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="56.5" r="5.2" fill="#fff3c4" stroke="#7c4a03" stroke-width="2.6"/></svg></span><span class="buzz-name"></span><small>اضغط الجرس أولًا!</small></button>
       <button type="button" class="buzzer t1" id="buzz1"><span class="bell" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 22c-3 4-3 10 0 14M54 22c3 4 3 10 0 14" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="9" r="5" fill="none" stroke="#ffd23f" stroke-width="3.4"/><path d="M32 14c-11 0-16.5 9.5-16.5 21 0 6.5-2.4 10.5-6 15h45c-3.6-4.5-6-8.5-6-15C48.5 23.5 43 14 32 14Z" fill="#ffd23f" stroke="#7c4a03" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 21c-3.2 3.4-4.8 8.6-4.8 15" stroke="#fff7dd" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M13.5 43.5h37" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="56.5" r="5.2" fill="#fff3c4" stroke="#7c4a03" stroke-width="2.6"/></svg></span><span class="buzz-name"></span><small>اضغط الجرس أولًا!</small></button>
     </div>
+    </div>
+
 
     <form class="answer-box hidden" id="answer-box">
       <label for="answer-input" id="answer-label">اكتب إجابتك</label>
@@ -883,9 +1244,9 @@ var peer=null,hostConn=null,guestConns={};
 var selectedMode="host",timerOn=false;
 var aiDifficulty="medium",aiTimer=null,aiScheduledKey="",aiCorrectStreak=0,aiCorrectThisRound=0,aiRoundKey="";
 var chatTeamLocal=0,chatSpeakerIdx=[0,0],lastChatSig="",lastChatSendAt=0;
-var lastEventSeq=0,lastBoardSig="",lastFocusSig="",finalCelebrated=false;
+var lastEventSeq=0,lastBoardSig="",lastFocusSig="",finalCelebrated=false,lastBuzzWaiting=false;
 
-function newMatchState(teamNames,totalRounds,timer,players,roster){
+function newMatchState(teamNames,totalRounds,timer,players,roster,roles){
   return {
     phase:"lobby",round:1,totalRounds:totalRounds,timerOn:!!timer,
     teamNames:teamNames,players:players||[],
@@ -894,7 +1255,8 @@ function newMatchState(teamNames,totalRounds,timer,players,roster){
     qIndex:0,order:[],revealed:[],revealedBy:[],
     controlTeam:null,choiceTeam:null,stealTeam:null,turnTeam:null,turnPlayerId:null,
     buzzTeam:null,buzzPlayerId:null,faceoffStage:0,faceoffFirstTeam:null,faceoffFirstRank:null,
-    turnIdx:[0,0],roundWinner:null,deadline:0,message:"",event:{seq:0,type:""},
+    turnIdx:[0,0],roundWinner:null,deadline:0,buzzAt:0,message:"",event:{seq:0,type:""},
+    roles:normalizeRoles(roles,roster),
     chat:[],chatSeq:0
   };
 }
@@ -904,6 +1266,23 @@ function playersOf(s,t){
 }
 function claimedPlayer(s,t,slot){
   return s.players.filter(function(p){return p.team===t&&p.slot===slot;})[0]||null;
+}
+function normalizeRoles(roles,roster){
+  return [0,1].map(function(t){
+    var n=roster&&roster[t]?roster[t].length:0;
+    function clamp(v){return (typeof v==="number"&&v>=0&&v<n)?v:0;}
+    var r=roles&&roles[t]?roles[t]:{};
+    return {buzzer:clamp(r.buzzer),answerer:clamp(r.answerer)};
+  });
+}
+function roleSlot(s,t,kind){
+  var n=s.roster&&s.roster[t]?s.roster[t].length:0;
+  var v=s.roles&&s.roles[t]?s.roles[t][kind]:0;
+  return (typeof v==="number"&&v>=0&&v<n)?v:0;
+}
+function roleName(s,t,kind){
+  var names=(s.roster&&s.roster[t])||[];
+  return names[roleSlot(s,t,kind)]||s.teamNames[t];
 }
 function setEvent(s,type){s.event={seq:(s.event?s.event.seq:0)+1,type:type};}
 /* ---------- chat (authoritative on host / local / ai, synced inside state) ---------- */
@@ -931,8 +1310,8 @@ function setDeadline(s){
   s.deadline=(s.timerOn&&["faceoff","play","steal"].indexOf(s.phase)>=0)?Date.now()+20000:0;
 }
 function pickTurnPlayer(s){
-  var ps=playersOf(s,s.controlTeam);
-  s.turnPlayerId=ps.length?ps[s.turnIdx[s.controlTeam]%ps.length].id:null;
+  var holder=claimedPlayer(s,s.controlTeam,roleSlot(s,s.controlTeam,"answerer"));
+  s.turnPlayerId=holder?holder.id:null;
 }
 function startMatch(s){
   s.scores=[0,0];s.round=1;s.turnIdx=[0,0];
@@ -951,8 +1330,8 @@ function startRound(s){
   s.bank=0;s.strikes=0;s.controlTeam=null;s.choiceTeam=null;s.stealTeam=null;
   s.turnTeam=null;s.turnPlayerId=null;s.buzzTeam=null;s.buzzPlayerId=null;
   s.faceoffStage=0;s.faceoffFirstTeam=null;s.faceoffFirstRank=null;s.roundWinner=null;
-  s.phase="buzz";s.deadline=0;
-  s.message="الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds)+" — أول فريق يضغط الجرس يجاوب أولًا!";
+  s.phase="buzz";s.deadline=0;s.buzzAt=Date.now()+15000;
+  s.message="الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds)+" — استعدوا! الجرس يتفعّل بعد ١٥ ثانية، وأول من يضغطه تظهر له لوحة الترتيب.";
   sysChat(s,"الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds)+" — ظهر السؤال، اضغطوا الجرس!");
 }
 function boardOf(s){return QUESTIONS[s.qIndex][1];}
@@ -1012,8 +1391,8 @@ function applyAnswer(s,team,text,isTimeout,who){
     if(secondRank!==null)reveal(s,secondRank,team);
     if(firstRank===null&&secondRank===null){
       s.phase="buzz";s.buzzTeam=null;s.buzzPlayerId=null;s.faceoffStage=0;
-      s.faceoffFirstTeam=null;s.faceoffFirstRank=null;s.bank=0;s.deadline=0;
-      s.message="أخطأ الفريقان! يرجع الجرس من جديد — أول من يضغط يجاوب.";
+      s.faceoffFirstTeam=null;s.faceoffFirstRank=null;s.bank=0;s.deadline=0;s.buzzAt=Date.now()+15000;
+      s.message="أخطأ الفريقان! يرجع الجرس من جديد ويتفعّل بعد ١٥ ثانية — أول من يضغطه تظهر له اللوحة ويجاوب.";
       setEvent(s,"wrong");
     }else if(secondRank!==null&&(firstRank===null||secondRank<firstRank)){
       decideChoice(s,team,"«"+board[secondRank][0]+"» أعلى ترتيبًا، فالخيار عند "+s.teamNames[team]);
@@ -1069,9 +1448,14 @@ function applyAction(s,action,actor){
   var local=role==="local";
   if(action.type==="buzz"){
     if(s.phase!=="buzz")return false;
+    if(Date.now()<(s.buzzAt||0))return false; /* 15s countdown: buzzer not live yet */
     if(!local&&actor.team!==action.team)return false;
+    if(role==="host"&&actor.slot!==roleSlot(s,action.team,"buzzer"))return false;
+    s.buzzAt=0;
     s.buzzTeam=action.team;s.buzzPlayerId=local?null:actor.id;
-    s.faceoffStage=1;s.turnTeam=action.team;s.turnPlayerId=s.buzzPlayerId;
+    s.faceoffStage=1;s.turnTeam=action.team;
+    var ansHolder=claimedPlayer(s,action.team,roleSlot(s,action.team,"answerer"));
+    s.turnPlayerId=ansHolder?ansHolder.id:null;
     s.phase="faceoff";
     var buzzWho=actor.name?actor.name+" ("+s.teamNames[action.team]+")":s.teamNames[action.team];
     s.message=buzzWho+" ضغط الجرس أولًا! اكتب إجابتك.";
@@ -1079,15 +1463,15 @@ function applyAction(s,action,actor){
     setEvent(s,"buzz");setDeadline(s);return true;
   }
   if(action.type==="answer"){
-    var eligibleTeam=null,eligiblePlayer=null;
-    if(s.phase==="faceoff"&&s.faceoffStage===1){eligibleTeam=s.buzzTeam;eligiblePlayer=s.buzzPlayerId;}
-    else if(s.phase==="faceoff"&&s.faceoffStage===2){eligibleTeam=other(s.buzzTeam);}
-    else if(s.phase==="play"){eligibleTeam=s.controlTeam;eligiblePlayer=s.turnPlayerId;}
-    else if(s.phase==="steal"){eligibleTeam=s.stealTeam;}
+    var eligibleTeam=null;
+    if(s.phase==="faceoff"&&s.faceoffStage===1)eligibleTeam=s.buzzTeam;
+    else if(s.phase==="faceoff"&&s.faceoffStage===2)eligibleTeam=other(s.buzzTeam);
+    else if(s.phase==="play")eligibleTeam=s.controlTeam;
+    else if(s.phase==="steal")eligibleTeam=s.stealTeam;
     else return false;
     if(!local){
       if(actor.team!==eligibleTeam)return false;
-      if(eligiblePlayer&&actor.id!==eligiblePlayer)return false;
+      if(role==="host"&&actor.slot!==roleSlot(s,eligibleTeam,"answerer"))return false;
     }
     if(!String(action.text||"").trim())return false;
     applyAnswer(s,eligibleTeam,action.text,false,local?null:actor.name);
@@ -1107,6 +1491,11 @@ function applyAction(s,action,actor){
     if(s.phase!=="lobby"||(!local&&!actor.isHost))return false;
     if(!local&&(playersOf(s,0).length===0||playersOf(s,1).length===0))return false;
     if(role==="host"){
+      for(var rt=0;rt<2;rt++)
+        if(!claimedPlayer(s,rt,roleSlot(s,rt,"buzzer"))||!claimedPlayer(s,rt,roleSlot(s,rt,"answerer")))
+          return false;
+    }
+    if(role==="host"){
       var hostPlayer=s.players.filter(function(x){return x.id===actor.id;})[0];
       if(!hostPlayer||hostPlayer.team===null||hostPlayer.team===undefined)return false;
     }
@@ -1124,6 +1513,16 @@ function applyAction(s,action,actor){
   if(action.type==="replay"){
     if(s.phase!=="final"||(!local&&!actor.isHost))return false;
     startMatch(s);setEvent(s,"buzz");return true;
+  }
+  if(action.type==="setRoles"){
+    if(s.phase!=="lobby"||role!=="host"||!actor.isHost)return false;
+    var rTeam=action.team,rKind=action.kind,rSlot=action.slot;
+    if(rTeam!==0&&rTeam!==1)return false;
+    if(rKind!=="buzzer"&&rKind!=="answerer")return false;
+    if(!s.roster||typeof rSlot!=="number"||rSlot<0||rSlot>=s.roster[rTeam].length)return false;
+    if(!s.roles)s.roles=normalizeRoles(null,s.roster);
+    s.roles[rTeam][rKind]=rSlot;
+    return true;
   }
   if(action.type==="claim"){
     /* choose team first, then a roster name; changeable before the game starts.
@@ -1162,7 +1561,8 @@ function toPublic(s){
     }),
     controlTeam:s.controlTeam,choiceTeam:s.choiceTeam,stealTeam:s.stealTeam,
     turnTeam:s.turnTeam,turnPlayerId:s.turnPlayerId,buzzTeam:s.buzzTeam,buzzPlayerId:s.buzzPlayerId,
-    faceoffStage:s.faceoffStage,roundWinner:s.roundWinner,deadline:s.deadline,
+    faceoffStage:s.faceoffStage,roundWinner:s.roundWinner,deadline:s.deadline,buzzAt:s.buzzAt||0,
+    roles:s.roles||normalizeRoles(null,s.roster),
     message:s.message,event:s.event,chat:s.chat||[],chatSeq:s.chatSeq||0
   };
 }
@@ -1174,7 +1574,7 @@ function dispatch(action){
     return;
   }
   var mePlayer=state?state.players.filter(function(x){return x.id===myId;})[0]:null;
-  var actor={id:myId,team:myTeam,name:mePlayer?mePlayer.name:"",isHost:role==="host"||role==="ai"};
+  var actor={id:myId,team:myTeam,slot:mePlayer?mePlayer.slot:null,name:mePlayer?mePlayer.name:"",isHost:role==="host"||role==="ai"};
   if(role==="local"){
     /* local: UI tells us which team acts via action.team where relevant */
     if(action.type==="answer")actor.team=eligibleTeamLocal();
@@ -1277,13 +1677,13 @@ function aiAnswerText(s,kind){
 }
 function aiAct(action){
   if(role!=="ai"||!state)return;
-  if(applyAction(state,action,{id:"ai",team:1,name:"روبوت فيود",isHost:false})){
+  if(applyAction(state,action,{id:"ai",team:1,slot:0,name:"روبوت فيود",isHost:false})){
     afterChange();
   }
 }
 function aiStillMyTurn(kind){
   var s=state;if(!s)return false;
-  if(kind==="buzz")return s.phase==="buzz";
+  if(kind==="buzz")return s.phase==="buzz"&&Date.now()>=(s.buzzAt||0);
   if(kind==="choice")return s.phase==="choice"&&s.choiceTeam===1;
   if(kind==="faceoff")return s.phase==="faceoff"&&((s.faceoffStage===1&&s.buzzTeam===1)||(s.faceoffStage===2&&s.buzzTeam===0));
   if(kind==="play")return s.phase==="play"&&s.controlTeam===1;
@@ -1293,7 +1693,7 @@ function aiStillMyTurn(kind){
 function maybeScheduleAI(){
   if(role!=="ai"||!state)return;
   var s=state,lvl=aiLevel(),kind=null,delay=0;
-  if(s.phase==="buzz"){kind="buzz";delay=aiRand(lvl.buzz);}
+  if(s.phase==="buzz"){kind="buzz";delay=Math.max(0,(s.buzzAt||0)-Date.now())+aiRand(lvl.buzz);}
   else if(s.phase==="faceoff"&&((s.faceoffStage===1&&s.buzzTeam===1)||(s.faceoffStage===2&&s.buzzTeam===0))){kind="faceoff";delay=aiRand(lvl.answer);}
   else if(s.phase==="choice"&&s.choiceTeam===1){kind="choice";delay=aiRand(lvl.choice);}
   else if(s.phase==="play"&&s.controlTeam===1){kind="play";delay=aiRand(lvl.answer);}
@@ -1302,7 +1702,7 @@ function maybeScheduleAI(){
   if(!kind){aiScheduledKey="";return;}
   var key=[s.round,s.phase,s.faceoffStage,s.bank,s.strikes,
     s.revealed.map(function(r){return r?"1":"0";}).join(""),
-    s.turnIdx[1],s.buzzTeam,s.choiceTeam,s.controlTeam].join("|");
+    s.turnIdx[1],s.buzzTeam,s.choiceTeam,s.controlTeam,s.buzzAt||0].join("|");
   if(key===aiScheduledKey)return;
   aiScheduledKey=key;
   clearTimeout(aiTimer);
@@ -1428,25 +1828,48 @@ function playerName(s,id){
   var p=s.players.filter(function(x){return x.id===id;})[0];
   return p?p.name:"";
 }
+function mySlotOf(s){
+  var p=s.players.filter(function(x){return x.id===myId;})[0];
+  return p?p.slot:null;
+}
+function buzzResultMessage(s){
+  if(s.phase!=="faceoff"||s.faceoffStage!==1||s.buzzTeam===null||s.buzzTeam===undefined)return null;
+  var bt=s.buzzTeam,ans=roleName(s,bt,"answerer"),buz=roleName(s,bt,"buzzer");
+  var ordinal=bt===0?"الفريق الأول":"الفريق الثاني";
+  if(role==="local")
+    return buz===ans?buz+" أول واحد ضغط، اكتب إجابة!":buz+" أول واحد ضغط! "+ans+"، اكتب إجابة!";
+  if(role==="ai")
+    return bt===0?"أنت أول واحد ضغط، اكتب إجابة!":"سبقك "+ordinal+" ("+s.teamNames[bt]+") — روبوت فيود يجاوب الآن.";
+  if(myTeam===bt){
+    var slot=mySlotOf(s);
+    if(slot===roleSlot(s,bt,"answerer"))return "أنت أول واحد ضغط، اكتب إجابة!";
+    if(slot===roleSlot(s,bt,"buzzer"))return "أنت أول واحد ضغط! "+ans+" يكتب الإجابة الآن.";
+    return "فريقكم أول من ضغط! "+ans+" يكتب الإجابة الآن.";
+  }
+  return "سبقك "+ordinal+" ("+s.teamNames[bt]+") — "+ans+" يجاوب الآن.";
+}
 function canAct(s){
-  /* returns {buzz:[bool,bool], answer:bool, choice:bool, host:bool} for this device */
+  /* returns {buzz:[bool,bool], answer:bool, choice:bool, host:bool} for this device.
+     Online, only the designated buzzer/answerer may act; local and AI share
+     one device, so the designated names are shown and labelled instead. */
   var local=role==="local";
   var buzz=[false,false];
-  if(s.phase==="buzz"){
-    buzz[0]=local||myTeam===0;buzz[1]=local||myTeam===1;
+  if(s.phase==="buzz"&&Date.now()>=(s.buzzAt||0)){
+    for(var t=0;t<2;t++)
+      buzz[t]=local||(role==="ai"&&t===0)||
+        (myTeam===t&&mySlotOf(s)===roleSlot(s,t,"buzzer"));
   }
+  var eligibleTeam=null;
+  if(s.phase==="faceoff"&&s.faceoffStage===1)eligibleTeam=s.buzzTeam;
+  else if(s.phase==="faceoff"&&s.faceoffStage===2)eligibleTeam=other(s.buzzTeam);
+  else if(s.phase==="play")eligibleTeam=s.controlTeam;
+  else if(s.phase==="steal")eligibleTeam=s.stealTeam;
   var answer=false;
-  if(role==="ai"){
-    /* one device speaks for the whole human team, in roster turn order */
-    if(s.phase==="faceoff"&&s.faceoffStage===1)answer=s.buzzTeam===0;
-    else if(s.phase==="faceoff"&&s.faceoffStage===2)answer=other(s.buzzTeam)===0;
-    else if(s.phase==="play")answer=s.controlTeam===0;
-    else if(s.phase==="steal")answer=s.stealTeam===0;
+  if(eligibleTeam!==null&&eligibleTeam!==undefined){
+    if(local)answer=true;
+    else if(role==="ai")answer=eligibleTeam===0;
+    else answer=myTeam===eligibleTeam&&mySlotOf(s)===roleSlot(s,eligibleTeam,"answerer");
   }
-  else if(s.phase==="faceoff"&&s.faceoffStage===1)answer=local||myId===s.buzzPlayerId;
-  else if(s.phase==="faceoff"&&s.faceoffStage===2)answer=local||myTeam===other(s.buzzTeam);
-  else if(s.phase==="play")answer=local||(s.turnPlayerId?myId===s.turnPlayerId:myTeam===s.controlTeam);
-  else if(s.phase==="steal")answer=local||myTeam===s.stealTeam;
   return {
     buzz:buzz,answer:answer,
     choice:s.phase==="choice"&&(local||myTeam===s.choiceTeam),
@@ -1459,12 +1882,16 @@ function render(){
   if(s.event&&s.event.seq!==lastEventSeq){
     lastEventSeq=s.event.seq;
     if(s.event.type)playEvent(s.event.type);
+    if(s.event.type==="buzz"){var bm=buzzResultMessage(s);if(bm)toast(bm);}
   }
   if(s.phase==="lobby"||((role==="host"||role==="guest")&&(myTeam===null||myTeam===undefined))){
     renderLobby(s);showScreen("lobby");renderChat(s);return;
   }
   showScreen("game");
   var act=canAct(s);
+  var buzzWaiting=s.phase==="buzz"&&Date.now()<(s.buzzAt||0);
+  var buzzReady=s.phase==="buzz"&&!buzzWaiting;
+  lastBuzzWaiting=buzzWaiting;
 
   for(var t=0;t<2;t++){
     var box=$("score"+t);
@@ -1482,14 +1909,37 @@ function render(){
     var buzzBtn=$("buzz"+t);
     buzzBtn.querySelector(".buzz-name").textContent=s.teamNames[t];
     buzzBtn.querySelector("small").textContent=
-      role==="ai"?(t===0?"اضغط الجرس قبل الروبوت!":"روبوت فيود جاهز…"):"اضغط الجرس أولًا!";
+      buzzWaiting?"يضغطه "+roleName(s,t,"buzzer")+" بعد العدّ…":
+      buzzReady?(act.buzz[t]?"اضغط الآن يا "+roleName(s,t,"buzzer")+"!":
+        role==="ai"&&t===1?"روبوت فيود جاهز…":"يضغطه "+roleName(s,t,"buzzer")+" فقط"):
+      s.phase==="faceoff"&&s.faceoffStage===1?(t===s.buzzTeam?"أول من ضغط ✓":"سبقكم "+(s.buzzTeam===0?"الفريق الأول":"الفريق الثاني")):
+      "يضغطه "+roleName(s,t,"buzzer");
     buzzBtn.disabled=!act.buzz[t];
     buzzBtn.classList.toggle("won",s.phase==="faceoff"&&s.buzzTeam===t);
   }
   $("bank-val").textContent=toAr(s.bank);
   $("round-lbl").textContent="الجولة "+toAr(s.round)+" من "+toAr(s.totalRounds);
-  $("phase-banner").textContent=s.message||"";
+  (function(){
+    var strip=$("roles-strip");strip.innerHTML="";
+    strip.appendChild(document.createTextNode("الأدوار — "));
+    for(var rt=0;rt<2;rt++){
+      var seg=document.createElement("span");seg.className="r"+rt;
+      seg.textContent=(rt===0?"الفريق الأول":"الفريق الثاني")+" ("+s.teamNames[rt]+"): الجرس "+
+        roleName(s,rt,"buzzer")+" · الإجابة "+roleName(s,rt,"answerer");
+      strip.appendChild(seg);
+      if(rt===0)strip.appendChild(document.createTextNode("  |  "));
+    }
+  })();
+  $("phase-banner").textContent=buzzReady?"تفعّل الجرس! أول من يضغطه تظهر له لوحة الترتيب ويجاوب أولًا."
+    :(buzzResultMessage(s)||s.message||"");
   $("question-text").textContent=s.question;
+  /* Board stays hidden until a team buzzes: at round start (and on a
+     re-buzz after both teams miss) only the question and buzzers show.
+     Phase "buzz" guarantees nothing is revealed yet, in every mode. */
+  var boardHidden=s.phase==="buzz";
+  $("board").classList.toggle("hidden",boardHidden);
+  $("board").setAttribute("aria-hidden",boardHidden?"true":"false");
+  $("question-card").classList.toggle("pre-buzz",boardHidden);
 
   /* board */
   var sig=s.round+"|"+s.question+"|"+s.board.map(function(b){return b?(b.revealed?"1":"2"):"0";}).join("");
@@ -1521,15 +1971,18 @@ function render(){
   $("strikes").style.visibility=(s.phase==="play"||s.phase==="steal"||s.strikes>0)?"visible":"hidden";
 
   $("buzzers").classList.toggle("hidden",!(s.phase==="buzz"||s.phase==="faceoff"));
+  $("buzzers").classList.toggle("pre-buzz",s.phase==="buzz");
+  $("buzzers").classList.toggle("waiting",buzzWaiting);
+  $("buzzers").classList.toggle("ready",buzzReady);
+  $("buzz-countdown").classList.toggle("hidden",!buzzWaiting);
+  if(buzzWaiting)updateBuzzCountdown(s);
 
   var showAnswer=["faceoff","play","steal"].indexOf(s.phase)>=0;
   $("answer-box").classList.toggle("hidden",!showAnswer);
   if(showAnswer){
-    var who="";
-    if(s.phase==="faceoff"&&s.faceoffStage===1)who=playerName(s,s.buzzPlayerId)||s.teamNames[s.buzzTeam];
-    else if(s.phase==="faceoff")who=s.teamNames[other(s.buzzTeam)];
-    else if(s.phase==="play")who=playerName(s,s.turnPlayerId)||s.teamNames[s.controlTeam];
-    else if(s.phase==="steal")who=s.teamNames[s.stealTeam];
+    var ansTeam=s.phase==="faceoff"?(s.faceoffStage===1?s.buzzTeam:other(s.buzzTeam))
+      :s.phase==="play"?s.controlTeam:s.stealTeam;
+    var who=roleName(s,ansTeam,"answerer")+" ("+s.teamNames[ansTeam]+")";
     $("answer-label").textContent=(s.phase==="steal"?"فرصة السرقة — ":"")+"إجابة "+who;
     $("answer-input").disabled=!act.answer;
     $("answer-submit").disabled=!act.answer;
@@ -1686,16 +2139,44 @@ function renderLobby(s){
   $("claim-current").textContent=claimed
     ?"أنت الآن: "+myName+" · "+(myTeam===0?"الفريق الأول":"الفريق الثاني")+" — "+s.teamNames[myTeam]+(s.phase==="lobby"?" · تقدر تغيّر اختيارك قبل بدء القيم":"")
     :"لم تختر اسمك بعد — لن تقدر تضغط الجرس أو تجاوب أو تدردش حتى تختار.";
+  /* roles: host picks designated buzzer/answerer per team before start */
+  var missingRoleHolders=[];
+  for(var rt2=0;rt2<2;rt2++){
+    (function(t){
+      $("lobby-roles-title"+t).textContent=(t===0?"الفريق الأول":"الفريق الثاني")+" — "+s.teamNames[t];
+      ["buzzer","answerer"].forEach(function(kind){
+        var sel=$("lobby-role-"+kind+t);
+        sel.innerHTML="";
+        ((s.roster&&s.roster[t])||[]).forEach(function(nm,i){
+          var opt=document.createElement("option");
+          opt.value=i;opt.textContent=nm;sel.appendChild(opt);
+        });
+        sel.value=String(roleSlot(s,t,kind));
+        sel.disabled=role!=="host"||s.phase!=="lobby";
+        sel.onchange=function(){
+          dispatch({type:"setRoles",team:t,kind:kind,slot:+sel.value});
+        };
+        if(!claimedPlayer(s,t,roleSlot(s,t,kind)))
+          missingRoleHolders.push(roleName(s,t,kind)+" ("+(kind==="buzzer"?"يضغط الجرس":"يجاوب")+" — "+s.teamNames[t]+")");
+      });
+      $("lobby-roles-display"+t).textContent="الجرس: "+roleName(s,t,"buzzer")+
+        " · الإجابة: "+roleName(s,t,"answerer");
+    })(rt2);
+  }
+  $("lobby-roles-note").textContent=role==="host"
+    ?"أنت المضيف: حدّد من كل فريق من يضغط الجرس ومن يجاوب قبل بدء القيم. لا يقدر غير المحدَّد يضغط أو يكتب الإجابة، ولا يبدأ القيم حتى يدخل المحدَّدون ويختاروا أسماءهم."
+    :"المضيف حدّد الأدوار: لا يقدر غير المحدَّد يضغط الجرس أو يكتب الإجابة في دوره.";
   var waiting=[0,1].reduce(function(acc,t){
     return acc+Math.max(0,((s.roster&&s.roster[t])||[]).length-playersOf(s,t).length);
   },0);
-  var ready=playersOf(s,0).length>0&&playersOf(s,1).length>0&&claimed;
+  var ready=playersOf(s,0).length>0&&playersOf(s,1).length>0&&claimed&&missingRoleHolders.length===0;
   var startBtn=$("lobby-start-btn");
   startBtn.classList.toggle("hidden",role!=="host"||s.phase!=="lobby");
   startBtn.disabled=!ready;
   $("lobby-hint").textContent=role==="host"
     ?(!claimed?"اختر فريقك واسمك من القائمة أولًا، وانتظر لاعبًا واحدًا على الأقل في كل فريق."
-      :ready?"الفريقان فيهما لاعبون متصلون — اضغط «ابدأ اللعب»."+(waiting?" ما زال "+toAr(waiting)+" من الأعضاء بانتظار الدخول، ويقدرون يدخلون ويختارون أسماءهم حتى بعد البدء.":" كل الأعضاء متصلون!")
+      :ready?"الأدوار جاهزة والمحدَّدون متصلون — اضغط «ابدأ اللعب»."+(waiting?" ما زال "+toAr(waiting)+" من الأعضاء بانتظار الدخول، ويقدرون يدخلون ويختارون أسماءهم حتى بعد البدء.":" كل الأعضاء متصلون!")
+      :missingRoleHolders.length?"بانتظار دخول المحدَّدين للأدوار واختيار أسمائهم: "+missingRoleHolders.join("، ")+" — أو غيّر الأدوار لأعضاء متصلين."
       :"بانتظار لاعب واحد على الأقل يختار اسمه في كل فريق…")
     :"المتصلون الآن: "+toAr(playersOf(s,0).length+playersOf(s,1).length)+" من "+toAr(((s.roster&&s.roster[0])||[]).length+((s.roster&&s.roster[1])||[]).length)+" أعضاء."+(claimed?" فريقك: "+s.teamNames[myTeam]:"");
   $("lobby-status").textContent=toAr(s.totalRounds)+" جولات"+(s.timerOn?" · مؤقّت ٢٠ ثانية":" · بدون مؤقّت");
@@ -1714,6 +2195,11 @@ function confetti(){
   }
   setTimeout(function(){box.classList.add("hidden");box.innerHTML="";},5200);
 }
+function updateBuzzCountdown(s){
+  var left=Math.max(0,(s.buzzAt||0)-Date.now());
+  $("buzz-count-num").textContent=toAr(Math.ceil(left/1000));
+  $("buzz-count-fill").style.width=Math.max(0,Math.min(100,left/150))+"%";
+}
 function updateTimerBar(){
   var s=state?publicState():null;
   var bar=$("timerbar");
@@ -1725,6 +2211,19 @@ function updateTimerBar(){
 }
 setInterval(function(){
   updateTimerBar();
+  /* 15s buzzer countdown: tick the number, then enable the buzzer by itself */
+  if(state){
+    var ps=publicState();
+    if(ps.phase==="buzz"){
+      if(Date.now()<(ps.buzzAt||0)){updateBuzzCountdown(ps);lastBuzzWaiting=true;}
+      else if(lastBuzzWaiting){
+        lastBuzzWaiting=false;
+        render();
+        if(typeof beep==="function")beep(1568,0.3,"square",0,0.1);
+        toast("تفعّل الجرس! اضغطوا الآن");
+      }
+    }
+  }
   /* host/local authoritative timeout */
   if((role==="host"||role==="local"||role==="ai")&&state&&state.deadline&&Date.now()>state.deadline){
     var team=eligibleTeamLocal();
@@ -1754,12 +2253,13 @@ function setMode(m){
   $("team1-field").classList.toggle("hidden",m==="ai");
   $("difficulty-field").classList.toggle("hidden",m!=="ai");
   $("roster-team1-wrap").classList.toggle("hidden",m==="ai");
+  $("roles-editor").classList.toggle("hidden",m==="join");
   $("roster-grid").style.gridTemplateColumns=m==="ai"?"1fr":"";
   $("roster-note").textContent=m==="ai"
-    ?"حدّد عدد أعضاء فريقك (من ١ إلى ١٠) واكتب اسم كل عضو؛ العضو الأول هو أنت، وبقية الأسماء زملاؤك ويأتي دورهم في الإجابة بالتناوب على هذا الجهاز. فريق الذكاء الاصطناعي فيه روبوت فيود."
+    ?"حدّد عدد أعضاء فريقك (من ١ إلى ١٠) واكتب اسم كل عضو؛ العضو الأول هو أنت. وتحت تحدّد من فريقك من يضغط الجرس ومن يجاوب، وروبوت فيود يضغط ويجاوب لفريقه."
     :m==="local"
-      ?"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو؛ كل الحقول إلزامية ودون تكرار داخل الفريق، والدور في الإجابة يتناوب بين الأعضاء بالترتيب."
-      :"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو. كل الحقول إلزامية، ولا تتكرر الأسماء داخل الفريق الواحد، ولا تُنشأ الغرفة حتى تكتمل. عند الدخول يختار كل لاعب — وأنت أيضًا — الفريق الأول أو الثاني ثم اسمه من هذه القائمة.";
+      ?"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو؛ كل الحقول إلزامية ودون تكرار داخل الفريق. وتحت تحدّد من كل فريق من يضغط الجرس ومن يجاوب."
+      :"حدّد عدد أعضاء كل فريق (من ١ إلى ١٠) واكتب اسم كل عضو. كل الحقول إلزامية، ولا تتكرر الأسماء داخل الفريق الواحد، ولا تُنشأ الغرفة حتى تكتمل. عند الدخول يختار كل لاعب — وأنت أيضًا — الفريق الأول أو الثاني ثم اسمه من هذه القائمة، وتحدّد الأدوار تحت وتقدر تعدّلها في الغرفة قبل البدء.";
   updateRosterTitles();
   renderRosterInputs();
   $("online-note").classList.toggle("hidden",m==="local"||m==="ai");
@@ -1824,11 +2324,43 @@ function renderRosterInputs(){
         input.addEventListener("input",function(){
           rosterValues[t][i]=input.value;
           input.classList.remove("invalid");
+          refreshRoleSelects();
         });
         box.appendChild(input);
       })(t,i);
     }
   }
+  refreshRoleSelects();
+}
+function refreshRoleSelects(){
+  for(var t=0;t<2;t++){
+    $("roles-title"+t).textContent=(t===0?"الفريق الأول":"الفريق الثاني")+" — "+
+      escName($("team"+t+"-name").value,t===0?"الفريق الأزرق":"الفريق الأحمر");
+    var names;
+    if(selectedMode==="ai"&&t===1)names=["روبوت فيود"];
+    else{
+      var count=+$("team"+t+"-count").value||1;
+      names=[];
+      for(var i=0;i<count;i++)
+        names.push((rosterValues[t][i]||"").trim()||("العضو "+toAr(i+1)));
+    }
+    ["buzzer","answerer"].forEach(function(kind){
+      var sel=$("role-"+kind+t);
+      var prev=sel.value===""?0:+sel.value;
+      sel.innerHTML="";
+      names.forEach(function(nm,i){
+        var opt=document.createElement("option");
+        opt.value=i;opt.textContent=nm;sel.appendChild(opt);
+      });
+      sel.value=String(Math.min(Math.max(prev,0),names.length-1));
+      sel.disabled=selectedMode==="ai"&&t===1;
+    });
+  }
+}
+function rolesFromHome(){
+  return [0,1].map(function(t){
+    return {buzzer:+$("role-buzzer"+t).value||0,answerer:+$("role-answerer"+t).value||0};
+  });
 }
 function nameKey(nm){
   return nm.trim().replace(/\s+/g," ").replace(/[ً-ٰٟ]/g,"").toLowerCase();
@@ -1865,7 +2397,7 @@ function rosterFromHome(){
 }
 [0,1].forEach(function(t){
   $("team"+t+"-count").addEventListener("change",renderRosterInputs);
-  $("team"+t+"-name").addEventListener("input",updateRosterTitles);
+  $("team"+t+"-name").addEventListener("input",function(){updateRosterTitles();refreshRoleSelects();});
 });
 function cleanupPeer(){
   try{if(peer)peer.destroy();}catch(e){}
@@ -1905,7 +2437,7 @@ function startHost(attempt,cfg){
   peer.on("open",function(id){
     opened=true;role="host";myId=id;myTeam=null;claimPickTeam=null;
     state=newMatchState(cfg.teamNames,cfg.totalRounds,cfg.timerOn,
-      [{id:id,name:"",team:null,slot:null,host:true,pending:true}],cfg.roster);
+      [{id:id,name:"",team:null,slot:null,host:true,pending:true}],cfg.roster,cfg.roles);
     lastBoardSig="";lastChatSig="";render();
     toast("غرفتك جاهزة! اختر فريقك واسمك، وشارك رابط الدخول أو QR.");
   });
@@ -1926,7 +2458,7 @@ function startHost(attempt,cfg){
       }else if(msg.type==="action"){
         var p=state.players.filter(function(x){return x.id===conn.peer;})[0];
         if(!p)return;
-        if(applyAction(state,msg.action,{id:p.id,team:p.team,name:p.name,isHost:false}))afterChange();
+        if(applyAction(state,msg.action,{id:p.id,team:p.team,slot:p.slot,name:p.name,isHost:false}))afterChange();
         else if(msg.action&&msg.action.type==="claim"){
           conn.send({type:"notice",message:"هذا الاسم محجوز الآن من جهاز آخر، أو لا يمكن تغيير الاختيار بعد بدء القيم. اختر اسمًا متاحًا."});
           broadcast();
@@ -2038,7 +2570,7 @@ $("start-btn").addEventListener("click",function(){
         localPlayers.push({id:"local-"+t+"-"+i,name:nm,team:t,slot:i,host:false});
       });
     });
-    state=newMatchState(cfg.teamNames,cfg.totalRounds,cfg.timerOn,localPlayers,roster);
+    state=newMatchState(cfg.teamNames,cfg.totalRounds,cfg.timerOn,localPlayers,roster,rolesFromHome());
     lastBoardSig="";lastChatSig="";startMatch(state);setEvent(state,"buzz");render();
     window.scrollTo({top:0,behavior:"smooth"});
   }else if(selectedMode==="ai"){
@@ -2049,12 +2581,12 @@ $("start-btn").addEventListener("click",function(){
     });
     aiPlayers.push({id:"ai",name:"روبوت فيود",team:1,slot:0,host:false});
     state=newMatchState([cfgAi.teamNames[0],"فريق الذكاء الاصطناعي"],cfgAi.totalRounds,cfgAi.timerOn,
-      aiPlayers,roster);
+      aiPlayers,roster,rolesFromHome());
     lastBoardSig="";lastChatSig="";aiScheduledKey="";aiCorrectStreak=0;aiCorrectThisRound=0;aiRoundKey="";
     startMatch(state);setEvent(state,"buzz");render();
     window.scrollTo({top:0,behavior:"smooth"});
   }else if(selectedMode==="host"){
-    var cfgHost=settingsFromHome();cfgHost.roster=roster;
+    var cfgHost=settingsFromHome();cfgHost.roster=roster;cfgHost.roles=rolesFromHome();
     startHost(0,cfgHost);
   }
 });
