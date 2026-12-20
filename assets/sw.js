@@ -4,7 +4,7 @@
    عند انقطاع الاتصال.
    يعمل من موضعين: جذر الموقع بجانب index.html (النشر على GitHub Pages،
    نطاقه يغطي اللعبة كلها) أو داخل assets/ (معاينة Muse). */
-var CACHE = "feud-v1";
+var CACHE = "feud-v2";
 var IN_ASSETS = /\/assets\/sw\.js$/.test(self.location.pathname);
 var ASSETS = IN_ASSETS ? "./" : "assets/";
 var INDEX = IN_ASSETS ? "../index.html" : "./index.html";
